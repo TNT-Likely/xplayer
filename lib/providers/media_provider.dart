@@ -315,7 +315,7 @@ class MediaProvider with ChangeNotifier {
   }
 
   /// 初始化应用数据（用于启动屏）
-  Future<void> initializeApp() async {
+  Future<void> initializeApp({bool allowAutoRefresh = true}) async {
     try {
       _isInitializing = true;
       notifyListeners();
@@ -355,7 +355,8 @@ class MediaProvider with ChangeNotifier {
 
     // 进入首页后,若开启「启动时自动更新」,后台静默刷新频道 + 节目单,
     // 不阻塞进入(修复每次启动都卡在联网更新导致很慢的问题)。
-    if (_autoRefreshChannels || _autoRefreshProgrammes) {
+    if (allowAutoRefresh &&
+        (_autoRefreshChannels || _autoRefreshProgrammes)) {
       _refreshOnLaunchInBackground();
     }
   }

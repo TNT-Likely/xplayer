@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:xplayer/localization/app_localizations.dart';
+import 'package:xplayer/presentation/screens/pro_membership.dart';
 import 'package:xplayer/providers/media_provider.dart';
 import 'package:xplayer/shared/components/x_dialog_shell.dart';
 import 'package:xplayer/shared/components/x_text_button.dart';
 import 'package:xplayer/shared/components/x_icon_button.dart';
 import 'package:xplayer/shared/theme/app_tokens.dart';
+import 'package:xplayer_storekit/xplayer_storekit.dart';
 
 /// 搜索弹窗(右上角搜索图标打开)。改动即时作用于首页网格。
 class ChannelSearchDialog extends StatefulWidget {
@@ -176,33 +178,73 @@ class AutoRefreshDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final store = context.watch<ProMembership>();
+    final unlocked = store.canUseLanPro;
     return XDialogShell(
       title: l.autoRefreshOnLaunch,
       child: Consumer<MediaProvider>(
         builder: (context, mp, _) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _row(l.refreshChannels, mp.autoRefreshChannels,
-                mp.setAutoRefreshChannels),
+            _row(
+              context: context,
+              label: l.refreshChannels,
+              value: unlocked && mp.autoRefreshChannels,
+              unlocked: unlocked,
+              onChanged: (v) async {
+                if (v && !unlocked) {
+                  if (!await ensureLanProAccess(context)) return;
+                }
+                await mp.setAutoRefreshChannels(v);
+              },
+            ),
             const SizedBox(height: AppDimens.s8),
-            _row(l.refreshProgrammes, mp.autoRefreshProgrammes,
-                mp.setAutoRefreshProgrammes),
+            _row(
+              context: context,
+              label: l.refreshProgrammes,
+              value: unlocked && mp.autoRefreshProgrammes,
+              unlocked: unlocked,
+              onChanged: (v) async {
+                if (v && !unlocked) {
+                  if (!await ensureLanProAccess(context)) return;
+                }
+                await mp.setAutoRefreshProgrammes(v);
+              },
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _row(String label, bool value, ValueChanged<bool> onChanged) {
+  Widget _row({
+    required BuildContext context,
+    required String label,
+    required bool value,
+    required bool unlocked,
+    required ValueChanged<bool> onChanged,
+  }) {
     return Row(
       children: [
         Expanded(
-          child: Text(label,
-              style: const TextStyle(color: AppTokens.textPrimary)),
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  style: const TextStyle(color: AppTokens.textPrimary),
+                ),
+              ),
+              if (!unlocked) ...[
+                const SizedBox(width: 8),
+                buildProPill(),
+              ],
+            ],
+          ),
         ),
         Switch(
           value: value,
-          activeColor: AppTokens.brand,
+          activeThumbColor: AppTokens.brand,
           onChanged: onChanged,
         ),
       ],

@@ -20,6 +20,7 @@ import 'package:xplayer/services/player/stall_detector.dart';
 import 'package:xplayer/services/sleep_timer.dart';
 import 'package:xplayer/providers/mini_player_controller.dart';
 import 'package:xplayer/presentation/widgets/cast_device_sheet.dart';
+import 'package:xplayer_storekit/xplayer_storekit.dart';
 import 'package:xplayer/utils/playlist_util.dart';
 import 'package:xplayer/utils/toast.dart';
 import 'package:xplayer/services/log_store.dart';
@@ -1447,7 +1448,16 @@ class _PlayerScreenState extends State<PlayerScreen>
     }
     final v = _backend.notifier.value;
     final mini = Provider.of<MiniPlayerController>(context, listen: false);
-    if (miniPlayerOnExit.value && _hasBackend && v.isPlaying && !v.hasError) {
+    bool canUseMini = true;
+    try {
+      canUseMini =
+          Provider.of<ProMembership>(context, listen: false).canUseLanPro;
+    } catch (_) {}
+    if (canUseMini &&
+        miniPlayerOnExit.value &&
+        _hasBackend &&
+        v.isPlaying &&
+        !v.hasError) {
       _handedOff = true;
       _setSurfaceMini();
       mini.enterMini(_backend, _channel, widget.favoriteChannels);

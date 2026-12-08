@@ -289,5 +289,65 @@
   "proBrowsePlans": "View membership options",
   "proWatchTitle": "Followed keywords",
   "proOpenChannel": "Play channel",
-  "proLocalError": "Could not save your changes on this device."
+  "proLocalError": "Could not save your changes on this device.",
+  "proLead": "Sync everywhere. Watch without interruption.",
+  "proDescription": "Auto-refresh channels and guides on launch, keep watching in a mini player while browsing, sync across devices, and send URLs or cast to your TV.",
+  "proBenefitSyncTitle": "iCloud & Wi-Fi Sync",
+  "proBenefitSyncDetail": "Automatically sync playlists, favorites, and settings via iCloud, or migrate over Wi-Fi across phones, PCs, and TVs.",
+  "proBenefitMiniTitle": "Mini Player on Home",
+  "proBenefitMiniDetail": "Keep the current stream playing in a floating corner window while you browse channels or the TV guide.",
+  "proBenefitAutoRefreshTitle": "Auto-Refresh on Launch",
+  "proBenefitAutoRefreshDetail": "Silently update your channel lists and XMLTV programme guides in the background whenever XPlayer opens.",
+  "proBenefitIcloudTitle": "iCloud Auto Sync",
+  "proBenefitIcloudDetail": "Sync online playlists, favorites, settings, and tracked keywords across iPhone, iPad, and Mac with selective restore.",
+  "proBenefitLanTitle": "Wi-Fi Device Migration",
+  "proBenefitLanDetail": "Preview and import playlists, favorites, and proxy settings from another XPlayer on your Wi-Fi.",
+  "proBenefitRemoteTitle": "Phone-to-TV Remote Input",
+  "proBenefitRemoteDetail": "Paste long M3U or XMLTV URLs on your phone and send them straight to XPlayer on your TV.",
+  "proBenefitCastTitle": "DLNA Cast & Show Tracker",
+  "proBenefitCastDetail": "Cast live channels to compatible TVs on your network, and save keywords to track upcoming shows.",
+  "proLegacyNotice": "Thanks for being an early user: existing Wi-Fi tools, launch auto-refresh, and mini player remain unlocked for you. Upgrade to Pro for iCloud auto sync and show tracking.",
+  "proUnlockAction": "Unlock Pro",
+  "drawerSecSync": "Sync & Devices",
+  "icloudSync": "iCloud Sync",
+  "icloudSyncSubtitle": "Sync online playlists, favorite channels, settings, and tracked keywords across iPhone, iPad, and Mac signed in to the same Apple Account.",
+  "icloudCloudCardTitle": "iCloud Snapshot",
+  "icloudNoSnapshot": "No snapshot in iCloud yet",
+  "icloudNoAccount": "No active iCloud account found. Sign in to your Apple Account in System Settings and enable iCloud, then refresh.",
+  "icloudSimulatorBadge": "Local Simulator Environment",
+  "icloudSnapshotFrom": "From {device} · {time}",
+  "@icloudSnapshotFrom": {
+    "placeholders": {
+      "device": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "icloudSnapshotCounts": "{playlists} playlists · {favorites} favorites · {followed} keywords",
+  "@icloudSnapshotCounts": {
+    "placeholders": {
+      "playlists": { "type": "int" },
+      "favorites": { "type": "int" },
+      "followed": { "type": "int" }
+    }
+  },
+  "icloudAutoSync": "Automatic Sync",
+  "icloudAutoSyncHint": "Automatically upload changes and merge updates when opening on other devices",
+  "icloudLocalSection": "On This Device",
+  "icloudLocalFileSkipped": "{count} local file playlist(s) (file://) are skipped and must be imported directly on each device.",
+  "@icloudLocalFileSkipped": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "icloudUploadNow": "Sync to iCloud Now",
+  "icloudRestoreAll": "Merge & Restore Now",
+  "icloudRestoreSelective": "Preview & Select Items…",
+  "icloudClearBackup": "Clear iCloud Snapshot",
+  "icloudClearConfirm": "Clear the snapshot stored in iCloud? Your local playlists and favorites on this device will not be removed.",
+  "icloudUploadSuccess": "Synced to iCloud.",
+  "icloudClearedSuccess": "iCloud snapshot cleared.",
+  "icloudPayloadTooLarge": "Configuration exceeds the iCloud sync size limit.",
+  "icloudSyncError": "iCloud sync could not complete. Please try again.",
+  "syncSecFollowed": "Tracked Keywords",
+  "proTrackerGateHint": "Searching channels and shows is free. Unlock XPlayer Pro to save keywords and track upcoming broadcasts automatically."
 }

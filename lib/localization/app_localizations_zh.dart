@@ -889,4 +889,143 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proLocalError => '未能在本机保存更改。';
+
+  @override
+  String get proLead => '多端同步，畅快看直播';
+
+  @override
+  String get proDescription => '启动自动刷新频道与节目单，找台时小窗不断播；换机自动同步配置，电视长链接手机直接发。';
+
+  @override
+  String get proBenefitSyncTitle => 'iCloud 与局域网跨端同步';
+
+  @override
+  String get proBenefitSyncDetail =>
+      '同一 Apple 账户自动同步列表、收藏与设置，或在同一 Wi-Fi 与手机、电脑、电视互传配置。';
+
+  @override
+  String get proBenefitMiniTitle => '返回首页小窗续播';
+
+  @override
+  String get proBenefitMiniDetail => '从播放页返回找台或查看节目单时，当前频道在悬浮小窗继续播放不中断。';
+
+  @override
+  String get proBenefitAutoRefreshTitle => '启动时自动更新源与节目单';
+
+  @override
+  String get proBenefitAutoRefreshDetail => '每次打开应用自动在后台静默刷新直播源和节目单，打开即看最新内容。';
+
+  @override
+  String get proBenefitIcloudTitle => 'iCloud 自动同步';
+
+  @override
+  String get proBenefitIcloudDetail =>
+      '在登录同一 Apple 账户的 iPhone、iPad、Mac 间同步在线列表、收藏、设置与追踪词，支持勾选恢复。';
+
+  @override
+  String get proBenefitLanTitle => '局域网跨端同步';
+
+  @override
+  String get proBenefitLanDetail =>
+      '同一 Wi-Fi 从另一台 XPlayer（手机、电视或电脑）预览并搬运播放列表、收藏与代理配置。';
+
+  @override
+  String get proBenefitRemoteTitle => '手机传送长链接';
+
+  @override
+  String get proBenefitRemoteDetail => '在手机粘贴长串 M3U 或节目单地址直接发到电视端，告别遥控器逐字输入。';
+
+  @override
+  String get proBenefitCastTitle => 'DLNA 投屏与节目追踪';
+
+  @override
+  String get proBenefitCastDetail => '发现兼容电视一键投屏播放，并保存关键词持续追踪后续节目播出。';
+
+  @override
+  String get proLegacyNotice =>
+      '你已在收费前使用过 XPlayer：本机保留局域网功能、启动自动更新与小窗续播；开通 Pro 可解锁 iCloud 自动同步与节目追踪。';
+
+  @override
+  String get proUnlockAction => '解锁 Pro';
+
+  @override
+  String get drawerSecSync => '跨端与同步';
+
+  @override
+  String get icloudSync => 'iCloud 同步';
+
+  @override
+  String get icloudSyncSubtitle =>
+      '在登录同一 Apple 账户的 iPhone、iPad 和 Mac 之间同步在线播放列表、收藏频道、应用设置和节目追踪词。';
+
+  @override
+  String get icloudCloudCardTitle => '云端备份状态';
+
+  @override
+  String get icloudNoSnapshot => '云端暂无同步记录';
+
+  @override
+  String get icloudNoAccount =>
+      '未检测到可用的 iCloud 账户。请先在系统「设置」中登录 Apple 账户并开启 iCloud，然后刷新。';
+
+  @override
+  String get icloudSimulatorBadge => '本地模拟器测试环境';
+
+  @override
+  String icloudSnapshotFrom(String device, String time) {
+    return '来自 $device · $time';
+  }
+
+  @override
+  String icloudSnapshotCounts(int playlists, int favorites, int followed) {
+    return '$playlists 个列表 · $favorites 个收藏 · $followed 个追踪词';
+  }
+
+  @override
+  String get icloudAutoSync => '自动跨设备同步';
+
+  @override
+  String get icloudAutoSyncHint => '列表、收藏或追踪词变更后自动上传，并在其他设备打开时自动合并';
+
+  @override
+  String get icloudLocalSection => '本机待同步内容';
+
+  @override
+  String icloudLocalFileSkipped(int count) {
+    return '已跳过 $count 个本机文件列表（file://），换机后需单独导入原文件。';
+  }
+
+  @override
+  String get icloudUploadNow => '立即同步到 iCloud';
+
+  @override
+  String get icloudRestoreAll => '一键合并恢复到此设备';
+
+  @override
+  String get icloudRestoreSelective => '预览并勾选恢复内容…';
+
+  @override
+  String get icloudClearBackup => '清除云端备份';
+
+  @override
+  String get icloudClearConfirm => '确定要清除 iCloud 中的同步快照吗？本机已有列表和收藏不会受影响。';
+
+  @override
+  String get icloudUploadSuccess => '已同步到 iCloud。';
+
+  @override
+  String get icloudClearedSuccess => '已清除 iCloud 云端备份。';
+
+  @override
+  String get icloudPayloadTooLarge => '配置体积超出 iCloud 键值同步上限，请精简列表后重试。';
+
+  @override
+  String get icloudSyncError => 'iCloud 同步暂时不可用，请稍后重试。';
+
+  @override
+  String get syncSecFollowed => '节目追踪关键词';
+
+  @override
+  String get proTrackerGateHint =>
+      '跨列表搜索频道和节目免费使用；开通 XPlayer Pro 可保存关键词，每次刷新节目单时自动汇总后续播出场次。';
 }

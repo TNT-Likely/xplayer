@@ -1,11 +1,15 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:xplayer/localization/app_localizations.dart';
+import 'package:xplayer/presentation/screens/guide_studio.dart';
+import 'package:xplayer/presentation/screens/icloud_sync_screen.dart';
+import 'package:xplayer/presentation/screens/lan_sync_screen.dart';
+import 'package:xplayer/presentation/screens/remote_input.dart';
 import 'package:xplayer/shared/theme/app_tokens.dart';
 import 'package:xplayer_storekit/xplayer_storekit.dart';
-import 'guide_studio.dart';
 
 ThemeData guideTheme() => ThemeData(
   colorScheme: ColorScheme.fromSeed(
@@ -16,8 +20,62 @@ ThemeData guideTheme() => ThemeData(
   useMaterial3: true,
 );
 
+/// Small pill tag used on gated actions before Pro is unlocked.
+Widget buildProPill({String label = 'PRO', bool onFilled = false}) => Container(
+  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+  decoration: BoxDecoration(
+    color: onFilled
+        ? Colors.black.withValues(alpha: 0.14)
+        : AppTokens.brand.withValues(alpha: 0.18),
+    borderRadius: BorderRadius.circular(6),
+    border: Border.all(
+      color: onFilled
+          ? const Color(0xff003824).withValues(alpha: 0.45)
+          : AppTokens.brand.withValues(alpha: 0.65),
+      width: 0.9,
+    ),
+  ),
+  child: Text(
+    label,
+    style: TextStyle(
+      color: onFilled ? const Color(0xff003824) : AppTokens.brand,
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.4,
+    ),
+  ),
+);
+
+/// Ensures full Pro access (iCloud sync, programme keyword tracking).
+Future<bool> ensureProAccess(BuildContext context) async {
+  final store = context.read<ProMembership>();
+  if (store.canUsePro) return true;
+  await Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => const ProMembershipScreen(popOnUnlock: true),
+    ),
+  );
+  return store.canUsePro;
+}
+
+/// Ensures LAN/Cast Pro access (Wi-Fi sync apply, phone remote send, DLNA cast).
+/// Pre-2.8.0 Production App Store users retain legacy LAN access automatically.
+Future<bool> ensureLanProAccess(BuildContext context) async {
+  final store = context.read<ProMembership>();
+  if (store.canUseLanPro) return true;
+  await Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => const ProMembershipScreen(popOnUnlock: true),
+    ),
+  );
+  return store.canUseLanPro;
+}
+
 class ProMembershipScreen extends StatefulWidget {
-  const ProMembershipScreen({super.key});
+  const ProMembershipScreen({super.key, this.popOnUnlock = false});
+
+  final bool popOnUnlock;
+
   @override
   State<ProMembershipScreen> createState() => _ProMembershipScreenState();
 }
@@ -50,7 +108,7 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
     ProPlan.monthly => l.proMonthlyRenew,
   };
 
-  void _show(String status) {
+  void _handleStatus(String status, ProMembership store) {
     if (!mounted || status == 'cancelled') return;
     final l = AppLocalizations.of(context)!;
     final message = switch (status) {
@@ -63,6 +121,12 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
+    if (widget.popOnUnlock &&
+        (status == 'purchased' || status == 'restored') &&
+        store.canUsePro &&
+        Navigator.of(context).canPop()) {
+      Navigator.of(context).pop(true);
+    }
   }
 
   Future<void> _purchase(ProMembership store) async {
@@ -88,7 +152,8 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
       );
       if (proceed != true || !mounted) return;
     }
-    _show(await store.buy(plan));
+    final status = await store.buy(plan);
+    _handleStatus(status, store);
   }
 
   Future<void> _link(String url) async {
@@ -97,11 +162,50 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
         Uri.parse(url),
         mode: LaunchMode.externalApplication,
       )) {
-        _show('error');
+        if (mounted) _handleStatus('error', context.read<ProMembership>());
       }
     } catch (_) {
-      _show('error');
+      if (mounted) _handleStatus('error', context.read<ProMembership>());
     }
+  }
+
+  Widget _benefitRow(IconData icon, String title, String detail) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2, right: 12),
+            child: Icon(icon, color: AppTokens.brand, size: 21),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 1.5),
+                Text(
+                  detail,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    height: 1.32,
+                    color: Colors.white70,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -116,12 +220,17 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
         price != null &&
         !store.active.contains(_selected.productId);
     final zh = Localizations.localeOf(context).languageCode == 'zh';
+    final activeNames = ProPlan.values
+        .where((p) => store.active.contains(p.productId))
+        .map((p) => _name(p, l))
+        .join(' / ');
+
     return Theme(
       data: guideTheme(),
       child: Scaffold(
         appBar: AppBar(title: const Text('XPlayer Pro')),
         body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 550),
@@ -129,75 +238,144 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    l.proStudioLead,
+                    l.proLead,
                     style: const TextStyle(
-                      fontSize: 28,
-                      height: 1.12,
+                      fontSize: 26,
+                      height: 1.15,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   Text(
-                    l.proStudioDescription,
+                    l.proDescription,
                     style: const TextStyle(
-                      fontSize: 15,
-                      height: 1.45,
+                      fontSize: 14,
+                      height: 1.4,
                       color: Colors.white70,
                     ),
                   ),
-                  const SizedBox(height: 18),
-                  for (final row in [
-                    (
-                      Icons.video_library_outlined,
-                      l.proChannelFinder,
-                      l.proChannelDetail,
+                  const SizedBox(height: 10),
+                  _benefitRow(
+                    Icons.cloud_sync_outlined,
+                    l.proBenefitSyncTitle,
+                    l.proBenefitSyncDetail,
+                  ),
+                  _benefitRow(
+                    Icons.picture_in_picture_alt_outlined,
+                    l.proBenefitMiniTitle,
+                    l.proBenefitMiniDetail,
+                  ),
+                  _benefitRow(
+                    Icons.autorenew_rounded,
+                    l.proBenefitAutoRefreshTitle,
+                    l.proBenefitAutoRefreshDetail,
+                  ),
+                  _benefitRow(
+                    Icons.phonelink_outlined,
+                    l.proBenefitRemoteTitle,
+                    l.proBenefitRemoteDetail,
+                  ),
+                  _benefitRow(
+                    Icons.cast_connected_outlined,
+                    l.proBenefitCastTitle,
+                    l.proBenefitCastDetail,
+                  ),
+                  if (store.legacyLan && !store.canUsePro) ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xff193b2e),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        l.proLegacyNotice,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          height: 1.35,
+                          color: Colors.white70,
+                        ),
+                      ),
                     ),
-                    (
-                      Icons.manage_search,
-                      l.proProgrammeFinder,
-                      l.proProgrammeDetail,
-                    ),
-                    (
-                      Icons.bookmark_border_rounded,
-                      l.proTracker,
-                      l.proTrackerDetail,
-                    ),
-                  ])
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Icon(row.$1, color: AppTokens.brand),
-                      title: Text(row.$2),
-                      subtitle: Text(row.$3),
-                    ),
-                  const Divider(height: 28),
+                  ],
+                  const Divider(height: 22),
                   if (store.canUsePro) ...[
                     Text(
-                      '${l.proMember} · ${ProPlan.values.where((p) => store.active.contains(p.productId)).map((p) => _name(p, l)).join(' / ')}',
+                      activeNames.isEmpty
+                          ? l.proMember
+                          : '${l.proMember} · $activeNames',
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 17,
+                        fontSize: 16,
                       ),
                     ),
                     const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const GuideStudioScreen(),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        if (isAppleSyncPlatform)
+                          OutlinedButton.icon(
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const IcloudSyncScreen(),
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.cloud_sync_outlined,
+                              size: 18,
+                            ),
+                            label: Text(l.icloudSync),
+                          ),
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const LanSyncScreen(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.devices_outlined, size: 18),
+                          label: Text(l.lanSync),
                         ),
-                      ),
-                      icon: const Icon(Icons.live_tv),
-                      label: Text(l.proOpenStudio),
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const RemoteInputScreen(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.phonelink_outlined, size: 18),
+                          label: Text(l.remoteInput),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const GuideStudioScreen(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.live_tv, size: 18),
+                          label: Text(l.proOpenStudio),
+                        ),
+                      ],
                     ),
                     if (store.subscribed) ...[
-                      if (store.lifetime) Text(l.proCancelNotice),
-                      TextButton(
-                        onPressed: () => _link(
-                          'https://apps.apple.com/account/subscriptions',
+                      if (store.lifetime) ...[
+                        const SizedBox(height: 8),
+                        Text(l.proCancelNotice),
+                      ],
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: () => _link(
+                            'https://apps.apple.com/account/subscriptions',
+                          ),
+                          child: Text(l.proManage),
                         ),
-                        child: Text(l.proManage),
                       ),
                     ],
+                    const SizedBox(height: 8),
                   ],
                   if (store.ready && !store.supported)
                     Text(l.proUnsupported)
@@ -206,13 +384,13 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                       l.proPlans,
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
-                        fontSize: 18,
+                        fontSize: 17,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     for (final plan in ProPlan.values)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 7),
+                        padding: const EdgeInsets.only(bottom: 6),
                         child: Builder(
                           builder: (context) {
                             final selected = plan == _selected;
@@ -234,6 +412,10 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                                 ),
                                 clipBehavior: Clip.antiAlias,
                                 child: ListTile(
+                                  dense: true,
+                                  visualDensity: const VisualDensity(
+                                    vertical: -0.5,
+                                  ),
                                   onTap: store.busy
                                       ? null
                                       : () => setState(() => _selected = plan),
@@ -248,6 +430,7 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                                   title: Text(
                                     _name(plan, l),
                                     style: const TextStyle(
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -255,7 +438,7 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                                   trailing: Text(
                                     store.prices[plan.productId] ?? '—',
                                     style: const TextStyle(
-                                      fontSize: 19,
+                                      fontSize: 18,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -265,10 +448,11 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                           },
                         ),
                       ),
+                    const SizedBox(height: 2),
                     FilledButton(
                       onPressed: enabled ? () => _purchase(store) : null,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        padding: const EdgeInsets.symmetric(vertical: 11),
                         child: Text(
                           [
                             if (store.active.contains(_selected.productId))
@@ -283,9 +467,10 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                       ),
                     ),
                   ],
-                  if (_loading || store.busy)
-                    const LinearProgressIndicator()
-                  else if (store.supported &&
+                  if (_loading || store.busy) ...[
+                    const SizedBox(height: 8),
+                    const LinearProgressIndicator(),
+                  ] else if (store.supported &&
                       (store.stateFailed ||
                           (!store.lifetime &&
                               store.prices.length !=
@@ -302,10 +487,14 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                       child: Text(l.proRetry),
                     ),
                   ],
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   Text(
                     l.proSubscriptionNote,
-                    style: const TextStyle(color: Colors.white70, height: 1.4),
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12.5,
+                      height: 1.4,
+                    ),
                   ),
                   Wrap(
                     alignment: WrapAlignment.center,
@@ -313,7 +502,10 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                       TextButton(
                         onPressed: store.busy || !store.supported
                             ? null
-                            : () async => _show(await store.restore()),
+                            : () async => _handleStatus(
+                                await store.restore(),
+                                store,
+                              ),
                         child: Text(l.proRestore),
                       ),
                       TextButton(

@@ -916,4 +916,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proLocalError => 'Could not save your changes on this device.';
+
+  @override
+  String get proLead => 'Sync everywhere. Watch without interruption.';
+
+  @override
+  String get proDescription =>
+      'Auto-refresh channels and guides on launch, keep watching in a mini player while browsing, sync across devices, and send URLs or cast to your TV.';
+
+  @override
+  String get proBenefitSyncTitle => 'iCloud & Wi-Fi Sync';
+
+  @override
+  String get proBenefitSyncDetail =>
+      'Automatically sync playlists, favorites, and settings via iCloud, or migrate over Wi-Fi across phones, PCs, and TVs.';
+
+  @override
+  String get proBenefitMiniTitle => 'Mini Player on Home';
+
+  @override
+  String get proBenefitMiniDetail =>
+      'Keep the current stream playing in a floating corner window while you browse channels or the TV guide.';
+
+  @override
+  String get proBenefitAutoRefreshTitle => 'Auto-Refresh on Launch';
+
+  @override
+  String get proBenefitAutoRefreshDetail =>
+      'Silently update your channel lists and XMLTV programme guides in the background whenever XPlayer opens.';
+
+  @override
+  String get proBenefitIcloudTitle => 'iCloud Auto Sync';
+
+  @override
+  String get proBenefitIcloudDetail =>
+      'Sync online playlists, favorites, settings, and tracked keywords across iPhone, iPad, and Mac with selective restore.';
+
+  @override
+  String get proBenefitLanTitle => 'Wi-Fi Device Migration';
+
+  @override
+  String get proBenefitLanDetail =>
+      'Preview and import playlists, favorites, and proxy settings from another XPlayer on your Wi-Fi.';
+
+  @override
+  String get proBenefitRemoteTitle => 'Phone-to-TV Remote Input';
+
+  @override
+  String get proBenefitRemoteDetail =>
+      'Paste long M3U or XMLTV URLs on your phone and send them straight to XPlayer on your TV.';
+
+  @override
+  String get proBenefitCastTitle => 'DLNA Cast & Show Tracker';
+
+  @override
+  String get proBenefitCastDetail =>
+      'Cast live channels to compatible TVs on your network, and save keywords to track upcoming shows.';
+
+  @override
+  String get proLegacyNotice =>
+      'Thanks for being an early user: existing Wi-Fi tools, launch auto-refresh, and mini player remain unlocked for you. Upgrade to Pro for iCloud auto sync and show tracking.';
+
+  @override
+  String get proUnlockAction => 'Unlock Pro';
+
+  @override
+  String get drawerSecSync => 'Sync & Devices';
+
+  @override
+  String get icloudSync => 'iCloud Sync';
+
+  @override
+  String get icloudSyncSubtitle =>
+      'Sync online playlists, favorite channels, settings, and tracked keywords across iPhone, iPad, and Mac signed in to the same Apple Account.';
+
+  @override
+  String get icloudCloudCardTitle => 'iCloud Snapshot';
+
+  @override
+  String get icloudNoSnapshot => 'No snapshot in iCloud yet';
+
+  @override
+  String get icloudNoAccount =>
+      'No active iCloud account found. Sign in to your Apple Account in System Settings and enable iCloud, then refresh.';
+
+  @override
+  String get icloudSimulatorBadge => 'Local Simulator Environment';
+
+  @override
+  String icloudSnapshotFrom(String device, String time) {
+    return 'From $device · $time';
+  }
+
+  @override
+  String icloudSnapshotCounts(int playlists, int favorites, int followed) {
+    return '$playlists playlists · $favorites favorites · $followed keywords';
+  }
+
+  @override
+  String get icloudAutoSync => 'Automatic Sync';
+
+  @override
+  String get icloudAutoSyncHint =>
+      'Automatically upload changes and merge updates when opening on other devices';
+
+  @override
+  String get icloudLocalSection => 'On This Device';
+
+  @override
+  String icloudLocalFileSkipped(int count) {
+    return '$count local file playlist(s) (file://) are skipped and must be imported directly on each device.';
+  }
+
+  @override
+  String get icloudUploadNow => 'Sync to iCloud Now';
+
+  @override
+  String get icloudRestoreAll => 'Merge & Restore Now';
+
+  @override
+  String get icloudRestoreSelective => 'Preview & Select Items…';
+
+  @override
+  String get icloudClearBackup => 'Clear iCloud Snapshot';
+
+  @override
+  String get icloudClearConfirm =>
+      'Clear the snapshot stored in iCloud? Your local playlists and favorites on this device will not be removed.';
+
+  @override
+  String get icloudUploadSuccess => 'Synced to iCloud.';
+
+  @override
+  String get icloudClearedSuccess => 'iCloud snapshot cleared.';
+
+  @override
+  String get icloudPayloadTooLarge =>
+      'Configuration exceeds the iCloud sync size limit.';
+
+  @override
+  String get icloudSyncError =>
+      'iCloud sync could not complete. Please try again.';
+
+  @override
+  String get syncSecFollowed => 'Tracked Keywords';
+
+  @override
+  String get proTrackerGateHint =>
+      'Searching channels and shows is free. Unlock XPlayer Pro to save keywords and track upcoming broadcasts automatically.';
 }

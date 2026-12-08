@@ -10,6 +10,7 @@ import 'package:xplayer/data/models/playlist_model.dart';
 // 导入 FavoritesRepository
 import 'package:xplayer/presentation/screens/playlist.dart';
 import 'package:xplayer/presentation/screens/epg_screen.dart';
+import 'package:xplayer/presentation/screens/icloud_sync_screen.dart';
 import 'package:xplayer/presentation/screens/lan_sync_open_screen.dart';
 import 'package:xplayer/presentation/screens/lan_sync_screen.dart';
 import 'package:xplayer/presentation/widgets/recent_played_widget.dart';
@@ -486,6 +487,92 @@ class _HomeScreenState extends State<HomeScreen> {
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const GuideStudioScreen()));
                   },
                 ),
+                _drawerSectionHeader(localizations.drawerSecSync),
+                if (isAppleSyncPlatform)
+                  XBaseButton(
+                    child: animeContainer(
+                      ListTile(
+                        leading: const Icon(
+                          Icons.cloud_sync_outlined,
+                          color: Colors.white,
+                        ),
+                        title: Text(
+                          localizations.icloudSync,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const IcloudSyncScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                XBaseButton(
+                  child: animeContainer(
+                    ListTile(
+                      leading: const Icon(Icons.devices, color: Colors.white),
+                      title: Text(
+                        localizations.lanSync,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const LanSyncScreen()),
+                    );
+                  },
+                ),
+                XBaseButton(
+                  child: animeContainer(
+                    ListTile(
+                      leading: const Icon(
+                        Icons.wifi_tethering,
+                        color: Colors.white,
+                      ),
+                      title: Text(
+                        localizations.lanSyncOpen,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const LanSyncOpenScreen(),
+                      ),
+                    );
+                  },
+                ),
+                Consumer<GlobalProvider>(
+                  builder: (context, g, _) {
+                    if (g.isTV) return const SizedBox.shrink();
+                    return XBaseButton(
+                      child: animeContainer(
+                        ListTile(
+                          leading: const Icon(
+                            Icons.phonelink,
+                            color: Colors.white,
+                          ),
+                          title: Text(
+                            localizations.remoteInput,
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        Navigator.pushNamed(context, '/remote');
+                      },
+                    );
+                  },
+                ),
                 _drawerSectionHeader('源与节目单'),
                 Consumer<MediaProvider>(
                   builder: (BuildContext context2, mediaProvider, _) {
@@ -659,18 +746,21 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
-                XBaseButton(
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    _showAutoRefreshDialog(context);
-                  },
-                  child: animeContainer(
-                    ListTile(
-                      leading:
-                          const Icon(Icons.autorenew, color: Colors.white),
-                      title: Text(
-                        localizations.autoRefreshOnLaunch,
-                        style: const TextStyle(color: Colors.white),
+                Consumer<ProMembership>(
+                  builder: (context, pro, _) => XBaseButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      _showAutoRefreshDialog(context);
+                    },
+                    child: animeContainer(
+                      ListTile(
+                        leading:
+                            const Icon(Icons.autorenew, color: Colors.white),
+                        title: Text(
+                          localizations.autoRefreshOnLaunch,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                        trailing: pro.canUseLanPro ? null : buildProPill(),
                       ),
                     ),
                   ),
@@ -722,23 +812,49 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   ),
-                // 返回首页小窗续播开关(全平台)
-                ValueListenableBuilder<bool>(
-                  valueListenable: miniPlayerOnExit,
-                  builder: (_, on, __) => ListTile(
-                    leading: const Icon(Icons.picture_in_picture_alt,
-                        color: Colors.white),
-                    title: Text(localizations.miniPlayerOnExit,
-                        style: const TextStyle(color: Colors.white)),
-                    subtitle: Text(
-                      localizations.miniPlayerOnExitHint,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 11),
-                    ),
-                    trailing: Switch(
-                      value: on,
-                      onChanged: (v) => setMiniPlayerOnExit(v),
-                    ),
+                // 返回首页小窗续播开关(全平台;Apple 商店包为 Pro 权益)
+                Consumer<ProMembership>(
+                  builder: (context, pro, _) => ValueListenableBuilder<bool>(
+                    valueListenable: miniPlayerOnExit,
+                    builder: (_, on, __) {
+                      final unlocked = pro.canUseLanPro;
+                      return ListTile(
+                        leading: const Icon(
+                          Icons.picture_in_picture_alt,
+                          color: Colors.white,
+                        ),
+                        title: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                localizations.miniPlayerOnExit,
+                                style: const TextStyle(color: Colors.white),
+                              ),
+                            ),
+                            if (!unlocked) ...[
+                              const SizedBox(width: 8),
+                              buildProPill(),
+                            ],
+                          ],
+                        ),
+                        subtitle: Text(
+                          localizations.miniPlayerOnExitHint,
+                          style: const TextStyle(
+                            color: Colors.white54,
+                            fontSize: 11,
+                          ),
+                        ),
+                        trailing: Switch(
+                          value: unlocked && on,
+                          onChanged: (v) async {
+                            if (v && !unlocked) {
+                              if (!await ensureLanProAccess(context)) return;
+                            }
+                            await setMiniPlayerOnExit(v);
+                          },
+                        ),
+                      );
+                    },
                   ),
                 ),
                 // 回桌面系统画中画开关(仅 Android 手机/平板;TV 无系统 PiP,隐藏)
@@ -874,40 +990,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                   },
                 ),
-                // 局域网同步:接收端(发现并拉取对端配置)
-                XBaseButton(
-                  child: animeContainer(
-                    ListTile(
-                      leading: const Icon(Icons.devices, color: Colors.white),
-                      title: Text(AppLocalizations.of(context)!.lanSync,
-                          style: const TextStyle(color: Colors.white)),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const LanSyncScreen()),
-                    );
-                  },
-                ),
-                // 局域网同步:源端(开放本机供拉取)
-                XBaseButton(
-                  child: animeContainer(
-                    ListTile(
-                      leading: const Icon(Icons.wifi_tethering,
-                          color: Colors.white),
-                      title: Text(AppLocalizations.of(context)!.lanSyncOpen,
-                          style: const TextStyle(color: Colors.white)),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                          builder: (_) => const LanSyncOpenScreen()),
-                    );
-                  },
-                ),
                 // 应用商店包(App Store / Mac App Store / Play)不允许应用自更新,
                 // 隐藏「检查更新」入口(Guideline 2.4.5)。侧载包(GitHub)保留。
                 if (!kStoreBuild)
@@ -946,25 +1028,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
-                Consumer<GlobalProvider>(builder: (context, g, _) {
-                  if (g.isTV) return const SizedBox.shrink();
-                  return XBaseButton(
-                    child: animeContainer(
-                      ListTile(
-                        leading:
-                            const Icon(Icons.phonelink, color: Colors.white),
-                        title: Text(
-                          AppLocalizations.of(context)!.remoteInput,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    ),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      Navigator.pushNamed(context, '/remote');
-                    },
-                  );
-                }),
                 _drawerSectionHeader('关于'),
                 XBaseButton(
                   child: animeContainer(
@@ -1069,6 +1132,31 @@ class _HomeScreenState extends State<HomeScreen> {
                             ],
                           ),
                         ),
+                        if (isAppleSyncPlatform) ...[
+                          const SizedBox(height: 16.0),
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const IcloudSyncScreen(),
+                                ),
+                              );
+                            },
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white38),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 10,
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.cloud_sync_outlined,
+                              size: 18,
+                            ),
+                            label: Text(localizations.icloudSync),
+                          ),
+                        ],
                         if (!kStoreBuild) ...[
                           const SizedBox(height: 16.0),
                           SizedBox(

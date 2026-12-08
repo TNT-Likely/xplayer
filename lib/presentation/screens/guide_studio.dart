@@ -7,6 +7,7 @@ import 'package:xplayer/localization/app_localizations.dart';
 import 'package:xplayer/presentation/screens/player.dart';
 import 'package:xplayer/providers/media_provider.dart';
 import 'package:xplayer/services/guide_catalog.dart';
+import 'package:xplayer/services/sync/icloud_sync_controller.dart';
 import 'package:xplayer/shared/theme/app_tokens.dart';
 import 'package:xplayer_storekit/xplayer_storekit.dart';
 import 'pro_membership.dart';
@@ -21,7 +22,6 @@ class GuideStudioScreen extends StatelessWidget {
     if (!access.ready) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    if (!access.canUsePro) return const ProMembershipScreen();
     return Theme(
       data: guideTheme(),
       child: _Studio(startWithShows: startWithShows),
@@ -76,6 +76,7 @@ class _StudioState extends State<_Studio> {
   Future<void> _load({bool refresh = false}) async {
     if (_working) return;
     final media = context.read<MediaProvider>();
+    final canAutoRefresh = context.read<ProMembership>().canUseLanPro;
     setState(() {
       _working = true;
       _error = false;
@@ -87,7 +88,9 @@ class _StudioState extends State<_Studio> {
       );
       if (mounted) setState(() => _catalog = catalog);
       if (refresh ||
-          (media.programmes.isEmpty && media.autoRefreshProgrammes)) {
+          (media.programmes.isEmpty &&
+              canAutoRefresh &&
+              media.autoRefreshProgrammes)) {
         await media.refreshProgrammes();
       }
     } catch (_) {
@@ -106,20 +109,33 @@ class _StudioState extends State<_Studio> {
   Future<void> _toggleKeyword(String keyword) async {
     final term = keyword.trim();
     if (term.isEmpty || !_loadedKeywords || _saving) return;
+    final index = _followed.indexWhere(
+      (k) => k.toLowerCase() == term.toLowerCase(),
+    );
+    if (index < 0) {
+      if (!await ensureProAccess(context) || !mounted) return;
+    }
     setState(() => _saving = true);
     final next = [..._followed];
-    final index = next.indexWhere((k) => k.toLowerCase() == term.toLowerCase());
-    if (index < 0) {
+    final currentIndex = next.indexWhere(
+      (k) => k.toLowerCase() == term.toLowerCase(),
+    );
+    if (currentIndex < 0) {
       next.add(term);
     } else {
-      next.removeAt(index);
+      next.removeAt(currentIndex);
     }
     try {
       final prefs = await SharedPreferences.getInstance();
       if (!await prefs.setStringList(_prefsKey, next)) {
         throw StateError('write failed');
       }
-      if (mounted) setState(() => _followed = next);
+      if (mounted) {
+        setState(() => _followed = next);
+        try {
+          context.read<IcloudSyncController>().scheduleAutoUpload();
+        } catch (_) {}
+      }
     } catch (_) {
       if (mounted) _saveError();
     } finally {
@@ -150,6 +166,7 @@ class _StudioState extends State<_Studio> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final store = context.watch<ProMembership>();
     final programmes = context.select<MediaProvider, List<Programme>>(
       (m) => m.programmes,
     );
@@ -183,7 +200,19 @@ class _StudioState extends State<_Studio> {
                     segments: [
                       ButtonSegment(value: 0, label: Text(l.proChannelsTab)),
                       ButtonSegment(value: 1, label: Text(l.proShowsTab)),
-                      ButtonSegment(value: 2, label: Text(l.proFollowingTab)),
+                      ButtonSegment(
+                        value: 2,
+                        label: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(l.proFollowingTab),
+                            if (!store.canUsePro) ...[
+                              const SizedBox(width: 6),
+                              buildProPill(),
+                            ],
+                          ],
+                        ),
+                      ),
                     ],
                     selected: {_tab},
                     onSelectionChanged: (s) => setState(() => _tab = s.first),
@@ -228,11 +257,20 @@ class _StudioState extends State<_Studio> {
                               ? Icons.bookmark_remove_outlined
                               : Icons.bookmark_add_outlined,
                         ),
-                        label: Text(followed ? l.proUnfollow : l.proFollow),
+                        label: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(followed ? l.proUnfollow : l.proFollow),
+                            if (!followed && !store.canUsePro) ...[
+                              const SizedBox(width: 6),
+                              buildProPill(),
+                            ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                if (_tab == 2 && _followed.isNotEmpty)
+                if (_tab == 2 && store.canUsePro && _followed.isNotEmpty)
                   SizedBox(
                     height: 50,
                     child: ListView.separated(
@@ -256,7 +294,9 @@ class _StudioState extends State<_Studio> {
                     child: Text(l.proPartial),
                   ),
                 Expanded(
-                  child: catalog == null
+                  child: (_tab == 2 && !store.canUsePro)
+                      ? _trackerGate(l)
+                      : catalog == null
                       ? (_working ? const SizedBox() : _empty(l.proPartial))
                       : _results(catalog, programmes, l),
                 ),
@@ -267,6 +307,32 @@ class _StudioState extends State<_Studio> {
       ),
     );
   }
+
+  Widget _trackerGate(AppLocalizations l) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(28),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.bookmark_added_outlined, size: 44, color: AppTokens.brand),
+            const SizedBox(height: 12),
+            Text(
+              l.proTrackerGateHint,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70, height: 1.45),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () => unawaited(ensureProAccess(context)),
+              child: Text(l.proBrowsePlans),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 
   Widget _empty(String text) => Center(
     child: Padding(

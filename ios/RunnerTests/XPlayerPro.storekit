@@ -3,17 +3,17 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
-      "displayPrice": "3.99",
+      "displayPrice": "30.00",
       "familyShareable": false,
       "internalID": "4649252B",
       "localizations": [
         {
-          "description": "Find channels, search and track shows.",
+          "description": "iCloud & Wi-Fi sync, mini player, auto-refresh, TV input, and casting.",
           "displayName": "XPlayer Pro Lifetime",
           "locale": "en_US"
         },
         {
-          "description": "跨列表找频道，搜索节目并追踪下次播出。",
+          "description": "iCloud 与局域网同步、小窗续播、启动自动更新、手机传链接与投屏。",
           "displayName": "XPlayer Pro 永久会员",
           "locale": "zh_Hans"
         }
@@ -24,8 +24,8 @@
     }
   ],
   "settings": {
-    "_locale": "en_US",
-    "_storefront": "USA",
+    "_locale": "zh_Hans",
+    "_storefront": "CHN",
     "_failTransactionsEnabled": false
   },
   "subscriptionGroups": [
@@ -35,17 +35,17 @@
       "name": "XPlayer Pro",
       "subscriptions": [
         {
-          "displayPrice": "0.99",
+          "displayPrice": "6.00",
           "familyShareable": false,
           "internalID": "652DDA33",
           "localizations": [
             {
-              "description": "Find channels, search and track shows.",
+              "description": "iCloud & Wi-Fi sync, phone-to-TV input, DLNA cast, and show tracking.",
               "displayName": "XPlayer Pro Monthly",
               "locale": "en_US"
             },
             {
-              "description": "跨列表找频道，搜索节目并追踪下次播出。",
+              "description": "iCloud 与局域网跨端同步、手机传送长链接、DLNA 投屏与节目追踪。",
               "displayName": "XPlayer Pro 月度会员",
               "locale": "zh_Hans"
             }
@@ -62,17 +62,17 @@
           "winbackOffers": []
         },
         {
-          "displayPrice": "2.99",
+          "displayPrice": "22.00",
           "familyShareable": false,
           "internalID": "C2C22344",
           "localizations": [
             {
-              "description": "Find channels, search and track shows.",
+              "description": "iCloud & Wi-Fi sync, phone-to-TV input, DLNA cast, and show tracking.",
               "displayName": "XPlayer Pro Annual",
               "locale": "en_US"
             },
             {
-              "description": "跨列表找频道，搜索节目并追踪下次播出。",
+              "description": "iCloud 与局域网跨端同步、手机传送长链接、DLNA 投屏与节目追踪。",
               "displayName": "XPlayer Pro 年度会员",
               "locale": "zh_Hans"
             }

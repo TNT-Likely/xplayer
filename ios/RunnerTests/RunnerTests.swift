@@ -3,10 +3,82 @@ import StoreKitTest
 import XCTest
 @testable import xplayer_storekit
 
+private final class InMemoryCloudBacking: CloudKeyValueBacking {
+    private var storage: [String: Any] = [:]
+
+    func data(forKey key: String) -> Data? { storage[key] as? Data }
+    func dictionary(forKey key: String) -> [String: Any]? { storage[key] as? [String: Any] }
+    func set(_ value: Any?, forKey key: String) { storage[key] = value }
+    func removeObject(forKey key: String) { storage.removeValue(forKey: key) }
+    @discardableResult func synchronize() -> Bool { true }
+}
+
 @available(iOS 15, *)
 @MainActor
 final class RunnerTests: XCTestCase {
     private let prefix = "com.tntlikely.xplayer.pro."
+
+    func testLegacyProductionVersionComparison() {
+        XCTAssertTrue(XPlayerStorePlugin.isPre280ProductionVersion("1"))
+        XCTAssertTrue(XPlayerStorePlugin.isPre280ProductionVersion("66"))
+        XCTAssertFalse(XPlayerStorePlugin.isPre280ProductionVersion("67"))
+        XCTAssertFalse(XPlayerStorePlugin.isPre280ProductionVersion("0"))
+        XCTAssertTrue(XPlayerStorePlugin.isPre280ProductionVersion("2.7.0"))
+        XCTAssertTrue(XPlayerStorePlugin.isPre280ProductionVersion("2.7.9"))
+        XCTAssertFalse(XPlayerStorePlugin.isPre280ProductionVersion("2.8.0"))
+        XCTAssertFalse(XPlayerStorePlugin.isPre280ProductionVersion("3.0.0"))
+        XCTAssertFalse(XPlayerStorePlugin.isPre280ProductionVersion(""))
+        XCTAssertFalse(XPlayerStorePlugin.isPre280ProductionVersion("invalid"))
+    }
+
+    func testCloudPluginLifecycleAndAccountChecks() async throws {
+        let backing = InMemoryCloudBacking()
+        var signedIn = false
+        let cloud = XPlayerCloudPlugin(
+            backing: backing,
+            signedIn: { signedIn },
+            isSimulator: false,
+            notifyChanges: {}
+        )
+        func invoke(_ method: String, _ args: Any? = nil) async throws -> Any? {
+            try await withCheckedThrowingContinuation { continuation in
+                cloud.handle(FlutterMethodCall(methodName: method, arguments: args)) { value in
+                    if let error = value as? FlutterError {
+                        continuation.resume(throwing: NSError(domain: error.code, code: 1))
+                    } else {
+                        continuation.resume(returning: value)
+                    }
+                }
+            }
+        }
+
+        let initial = try await invoke("status") as? [String: Any]
+        XCTAssertEqual(initial?["signedIn"] as? Bool, false)
+        do {
+            _ = try await invoke("push", [
+                "payload": FlutterStandardTypedData(bytes: Data([1, 2, 3])),
+                "meta": ["deviceName": "iPhone", "updatedAt": 100],
+            ])
+            XCTFail("Expected no_account")
+        } catch let err as NSError {
+            XCTAssertEqual(err.domain, "no_account")
+        }
+
+        signedIn = true
+        let payload = Data("{\"version\":1}".utf8)
+        let pushed = try await invoke("push", [
+            "payload": FlutterStandardTypedData(bytes: payload),
+            "meta": ["deviceName": "iPhone 17 Pro", "updatedAt": 123456, "playlistsCount": 2],
+        ]) as? [String: Any]
+        XCTAssertEqual((pushed?["meta"] as? [String: Any])?["deviceName"] as? String, "iPhone 17 Pro")
+
+        let pulled = try await invoke("pull") as? [String: Any]
+        let pulledBytes = (pulled?["payload"] as? FlutterStandardTypedData)?.data
+        XCTAssertEqual(pulledBytes, payload)
+
+        let cleared = try await invoke("clear") as? [String: Any]
+        XCTAssertNil(cleared?["meta"])
+    }
 
     func testStoreKitMembershipLifecycle() async throws {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "XPlayerPro", withExtension: "storekit"))
@@ -15,7 +87,11 @@ final class RunnerTests: XCTestCase {
         session.clearTransactions()
         session.disableDialogs = true
         session.storefront = "USA"
-        defer { session.clearTransactions() }
+        defer {
+            session.clearTransactions()
+            session.disableDialogs = false
+            session.storefront = "CHN"
+        }
 
         let store = XPlayerStorePlugin(notifyChanges: {})
         func call(_ method: String, _ args: String? = nil) async throws -> Any? {

@@ -22,6 +22,7 @@ import 'package:xplayer/presentation/widgets/mini_player_overlay.dart';
 import 'package:xplayer/shared/theme/app_theme.dart';
 import 'package:xplayer/shared/theme/theme_settings.dart';
 import 'package:xplayer/services/log_store.dart';
+import 'package:xplayer/services/sync/icloud_sync_controller.dart';
 import 'package:xplayer/utils/player_settings.dart';
 
 /// 启动诊断日志(仅 Windows):写到 %TEMP%\xplayer_startup.log。
@@ -87,6 +88,19 @@ void main() {
       ChangeNotifierProvider(lazy: false, create: (_) => ProMembership(storeBuild: isAppleMembershipBuild)..start()),
       ChangeNotifierProvider(create: (_) => MediaProvider()),
       ChangeNotifierProvider(create: (_) => LocaleProvider()..loadLocale()),
+      ChangeNotifierProxyProvider3<ProMembership, MediaProvider, LocaleProvider, IcloudSyncController>(
+        lazy: false,
+        create: (_) => IcloudSyncController()..start(),
+        update: (_, pro, media, locale, controller) {
+          final c = controller ?? (IcloudSyncController()..start());
+          c.bindProviders(
+            membership: pro,
+            mediaProvider: media,
+            localeProvider: locale,
+          );
+          return c;
+        },
+      ),
       ChangeNotifierProvider(create: (_) => GlobalProvider()..loadDeviceInfo()),
       ChangeNotifierProvider(create: (_) => RemoteProvider()),
       ChangeNotifierProvider(create: (_) => MiniPlayerController()),

@@ -486,6 +486,9 @@ jobs:
           cp macos/Runner/Release.entitlements "$ENT"
           /usr/libexec/PlistBuddy -c "Add :$APP_ID_KEY string $APP_IDENTIFIER" "$ENT" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :com.apple.developer.team-identifier string $TEAM_IDENTIFIER" "$ENT" 2>/dev/null || true
+          if /usr/libexec/PlistBuddy -c "Print :Entitlements:com.apple.developer.ubiquity-kvstore-identifier" "$PLIST" >/dev/null 2>&1; then
+            /usr/libexec/PlistBuddy -c "Add :com.apple.developer.ubiquity-kvstore-identifier string ${TEAM_IDENTIFIER}.com.tntlikely.xplayer" "$ENT" 2>/dev/null || true
+          fi
           if [ -d "$APP_PATH/Contents/Frameworks" ]; then
             find "$APP_PATH/Contents/Frameworks" -depth \( -type d \( -name "*.framework" -o -name "*.xpc" -o -name "*.app" \) -o -type f -name "*.dylib" \) -print0 | while IFS= read -r -d '' N; do
               codesign --force --verify --sign "$SIGNING_IDENTITY" "$N"
