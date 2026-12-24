@@ -1793,103 +1793,79 @@ abstract class AppLocalizations {
   /// No description provided for @proLead.
   ///
   /// In en, this message translates to:
-  /// **'Sync everywhere. Watch without interruption.'**
+  /// **'Cross-device sync, TV casting & show tracking.'**
   String get proLead;
 
   /// No description provided for @proDescription.
   ///
   /// In en, this message translates to:
-  /// **'Auto-refresh channels and guides on launch, keep watching in a mini player while browsing, sync across devices, and send URLs or cast to your TV.'**
+  /// **'Core playback, EPG, mini player, and launch auto-refresh are free. Pro unlocks XPlayer\'s cross-device workflow: cloud config snapshots with selective restore, LAN sync to TV/PC, remote URL push, DLNA casting, and keyword show tracking.'**
   String get proDescription;
 
-  /// No description provided for @proBenefitSyncTitle.
+  /// No description provided for @proBenefitSnapshotTitle.
   ///
   /// In en, this message translates to:
-  /// **'iCloud & Wi-Fi Sync'**
-  String get proBenefitSyncTitle;
+  /// **'Cloud Config Snapshots & Selective Restore'**
+  String get proBenefitSnapshotTitle;
 
-  /// No description provided for @proBenefitSyncDetail.
+  /// No description provided for @proBenefitSnapshotDetail.
   ///
   /// In en, this message translates to:
-  /// **'Automatically sync playlists, favorites, and settings via iCloud, or migrate over Wi-Fi across phones, PCs, and TVs.'**
-  String get proBenefitSyncDetail;
-
-  /// No description provided for @proBenefitMiniTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Mini Player on Home'**
-  String get proBenefitMiniTitle;
-
-  /// No description provided for @proBenefitMiniDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep the current stream playing in a floating corner window while you browse channels or the TV guide.'**
-  String get proBenefitMiniDetail;
-
-  /// No description provided for @proBenefitAutoRefreshTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto-Refresh on Launch'**
-  String get proBenefitAutoRefreshTitle;
-
-  /// No description provided for @proBenefitAutoRefreshDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Silently update your channel lists and XMLTV programme guides in the background whenever XPlayer opens.'**
-  String get proBenefitAutoRefreshDetail;
-
-  /// No description provided for @proBenefitIcloudTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'iCloud Auto Sync'**
-  String get proBenefitIcloudTitle;
-
-  /// No description provided for @proBenefitIcloudDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync online playlists, favorites, settings, and tracked keywords across iPhone, iPad, and Mac with selective restore.'**
-  String get proBenefitIcloudDetail;
+  /// **'Package playlists, favorites, settings, and tracked keywords into versioned snapshots across iPhone, iPad, and Mac, with automatic merging and item-by-item selective restore.'**
+  String get proBenefitSnapshotDetail;
 
   /// No description provided for @proBenefitLanTitle.
   ///
   /// In en, this message translates to:
-  /// **'Wi-Fi Device Migration'**
+  /// **'LAN Config Sync to Android TV & PC'**
   String get proBenefitLanTitle;
 
   /// No description provided for @proBenefitLanDetail.
   ///
   /// In en, this message translates to:
-  /// **'Preview and import playlists, favorites, and proxy settings from another XPlayer on your Wi-Fi.'**
+  /// **'Preview and apply playlists, favorites, and proxy settings over local Wi-Fi between Apple devices, Android TV, Windows, and Mac.'**
   String get proBenefitLanDetail;
 
   /// No description provided for @proBenefitRemoteTitle.
   ///
   /// In en, this message translates to:
-  /// **'Phone-to-TV Remote Input'**
+  /// **'Phone-to-TV Remote URL Push'**
   String get proBenefitRemoteTitle;
 
   /// No description provided for @proBenefitRemoteDetail.
   ///
   /// In en, this message translates to:
-  /// **'Paste long M3U or XMLTV URLs on your phone and send them straight to XPlayer on your TV.'**
+  /// **'Paste long M3U or XMLTV URLs on your phone and push them straight to XPlayer on your TV—no remote-control typing.'**
   String get proBenefitRemoteDetail;
 
   /// No description provided for @proBenefitCastTitle.
   ///
   /// In en, this message translates to:
-  /// **'DLNA Cast & Show Tracker'**
+  /// **'DLNA Casting to TV'**
   String get proBenefitCastTitle;
 
   /// No description provided for @proBenefitCastDetail.
   ///
   /// In en, this message translates to:
-  /// **'Cast live channels to compatible TVs on your network, and save keywords to track upcoming shows.'**
+  /// **'Discover DLNA-compatible TVs and set-top boxes on your Wi-Fi and cast live channels to the big screen in one tap.'**
   String get proBenefitCastDetail;
+
+  /// No description provided for @proBenefitTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme Keyword Tracking'**
+  String get proBenefitTrackerTitle;
+
+  /// No description provided for @proBenefitTrackerDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Save show keywords in Guide Studio and automatically collect upcoming broadcasts across all your playlists whenever your EPG updates.'**
+  String get proBenefitTrackerDetail;
 
   /// No description provided for @proLegacyNotice.
   ///
   /// In en, this message translates to:
-  /// **'Thanks for being an early user: existing Wi-Fi tools, launch auto-refresh, and mini player remain unlocked for you. Upgrade to Pro for iCloud auto sync and show tracking.'**
+  /// **'Thanks for being an early user: LAN config sync, phone-to-TV remote URL push, and DLNA casting remain unlocked for you. Upgrade to Pro for cloud config snapshots with selective restore and programme keyword tracking.'**
   String get proLegacyNotice;
 
   /// No description provided for @proUnlockAction.
@@ -1907,31 +1883,31 @@ abstract class AppLocalizations {
   /// No description provided for @icloudSync.
   ///
   /// In en, this message translates to:
-  /// **'iCloud Sync'**
+  /// **'Cloud Snapshots'**
   String get icloudSync;
 
   /// No description provided for @icloudSyncSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sync online playlists, favorite channels, settings, and tracked keywords across iPhone, iPad, and Mac signed in to the same Apple Account.'**
+  /// **'Package your online playlists, favorite channels, settings, and tracked keywords into XPlayer config snapshots with automatic multi-device merging and selective restore across your Apple devices (stored privately in your Apple Account\'s iCloud).'**
   String get icloudSyncSubtitle;
 
   /// No description provided for @icloudCloudCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'iCloud Snapshot'**
+  /// **'Latest Cloud Snapshot'**
   String get icloudCloudCardTitle;
 
   /// No description provided for @icloudNoSnapshot.
   ///
   /// In en, this message translates to:
-  /// **'No snapshot in iCloud yet'**
+  /// **'No config snapshot saved yet'**
   String get icloudNoSnapshot;
 
   /// No description provided for @icloudNoAccount.
   ///
   /// In en, this message translates to:
-  /// **'No active iCloud account found. Sign in to your Apple Account in System Settings and enable iCloud, then refresh.'**
+  /// **'iCloud storage is unavailable on this device. Sign in to your Apple Account in System Settings and enable iCloud, then refresh.'**
   String get icloudNoAccount;
 
   /// No description provided for @icloudSimulatorBadge.
@@ -1955,19 +1931,19 @@ abstract class AppLocalizations {
   /// No description provided for @icloudAutoSync.
   ///
   /// In en, this message translates to:
-  /// **'Automatic Sync'**
+  /// **'Auto Snapshot & Merge'**
   String get icloudAutoSync;
 
   /// No description provided for @icloudAutoSyncHint.
   ///
   /// In en, this message translates to:
-  /// **'Automatically upload changes and merge updates when opening on other devices'**
+  /// **'Automatically save config snapshots on change and merge newer snapshots when opening on another Apple device'**
   String get icloudAutoSyncHint;
 
   /// No description provided for @icloudLocalSection.
   ///
   /// In en, this message translates to:
-  /// **'On This Device'**
+  /// **'Ready on This Device'**
   String get icloudLocalSection;
 
   /// No description provided for @icloudLocalFileSkipped.
@@ -1979,13 +1955,13 @@ abstract class AppLocalizations {
   /// No description provided for @icloudUploadNow.
   ///
   /// In en, this message translates to:
-  /// **'Sync to iCloud Now'**
+  /// **'Save Snapshot Now'**
   String get icloudUploadNow;
 
   /// No description provided for @icloudRestoreAll.
   ///
   /// In en, this message translates to:
-  /// **'Merge & Restore Now'**
+  /// **'Merge & Restore All'**
   String get icloudRestoreAll;
 
   /// No description provided for @icloudRestoreSelective.
@@ -1997,37 +1973,37 @@ abstract class AppLocalizations {
   /// No description provided for @icloudClearBackup.
   ///
   /// In en, this message translates to:
-  /// **'Clear iCloud Snapshot'**
+  /// **'Delete Cloud Snapshot'**
   String get icloudClearBackup;
 
   /// No description provided for @icloudClearConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Clear the snapshot stored in iCloud? Your local playlists and favorites on this device will not be removed.'**
+  /// **'Delete the saved cloud config snapshot? Your local playlists and favorites on this device will not be removed.'**
   String get icloudClearConfirm;
 
   /// No description provided for @icloudUploadSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Synced to iCloud.'**
+  /// **'Config snapshot saved.'**
   String get icloudUploadSuccess;
 
   /// No description provided for @icloudClearedSuccess.
   ///
   /// In en, this message translates to:
-  /// **'iCloud snapshot cleared.'**
+  /// **'Cloud snapshot deleted.'**
   String get icloudClearedSuccess;
 
   /// No description provided for @icloudPayloadTooLarge.
   ///
   /// In en, this message translates to:
-  /// **'Configuration exceeds the iCloud sync size limit.'**
+  /// **'Config snapshot exceeds the sync size limit. Trim unused playlists and try again.'**
   String get icloudPayloadTooLarge;
 
   /// No description provided for @icloudSyncError.
   ///
   /// In en, this message translates to:
-  /// **'iCloud sync could not complete. Please try again.'**
+  /// **'Could not complete snapshot sync. Please try again.'**
   String get icloudSyncError;
 
   /// No description provided for @syncSecFollowed.
@@ -2041,6 +2017,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Searching channels and shows is free. Unlock XPlayer Pro to save keywords and track upcoming broadcasts automatically.'**
   String get proTrackerGateHint;
+
+  /// No description provided for @emptyStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import your M3U playlist to get started'**
+  String get emptyStateTitle;
+
+  /// No description provided for @emptyStateGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'XPlayer is a pure M3U player with no built-in TV channels. Import your own M3U/M3U8 playlist, and sync effortlessly with Android TV, Windows, and Mac.'**
+  String get emptyStateGuidance;
+
+  /// No description provided for @pasteM3uUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste M3U URL'**
+  String get pasteM3uUrl;
+
+  /// No description provided for @pasteM3uClipboardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No http/https link found in clipboard. Copy an M3U/M3U8 URL first.'**
+  String get pasteM3uClipboardEmpty;
+
+  /// No description provided for @loadSamplePlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Sample Playlist'**
+  String get loadSamplePlaylist;
+
+  /// No description provided for @loadSamplePlaylistHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Loads 2 open demo streams + rolling EPG in 1 tap so you can test playback and the TV guide right away.'**
+  String get loadSamplePlaylistHint;
+
+  /// No description provided for @emptySamplePlaylistName.
+  ///
+  /// In en, this message translates to:
+  /// **'XPlayer Demo'**
+  String get emptySamplePlaylistName;
 }
 
 class _AppLocalizationsDelegate

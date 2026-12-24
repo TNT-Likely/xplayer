@@ -76,7 +76,6 @@ class _StudioState extends State<_Studio> {
   Future<void> _load({bool refresh = false}) async {
     if (_working) return;
     final media = context.read<MediaProvider>();
-    final canAutoRefresh = context.read<ProMembership>().canUseLanPro;
     setState(() {
       _working = true;
       _error = false;
@@ -88,9 +87,7 @@ class _StudioState extends State<_Studio> {
       );
       if (mounted) setState(() => _catalog = catalog);
       if (refresh ||
-          (media.programmes.isEmpty &&
-              canAutoRefresh &&
-              media.autoRefreshProgrammes)) {
+          (media.programmes.isEmpty && media.autoRefreshProgrammes)) {
         await media.refreshProgrammes();
       }
     } catch (_) {

@@ -28,14 +28,11 @@ class _SplashScreenState extends State<SplashScreen> {
     final pro = Provider.of<ProMembership>(context, listen: false);
 
     if (!pro.ready) {
-      await pro.refresh().timeout(
-        const Duration(milliseconds: 1200),
-        onTimeout: () {},
-      );
+      unawaited(pro.refresh());
     }
 
-    // 初始化应用数据（启动时自动更新仅对已解锁或社区包生效）
-    await mediaProvider.initializeApp(allowAutoRefresh: pro.canUseLanPro);
+    // 初始化应用数据（启动时自动更新对所有用户免费开放）
+    await mediaProvider.initializeApp();
 
     // 确保至少显示启动屏1秒
     await Future.delayed(const Duration(seconds: 1));

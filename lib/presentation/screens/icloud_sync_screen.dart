@@ -404,7 +404,16 @@ class _IcloudSyncScreenState extends State<IcloudSyncScreen> {
                           ? () => _handleSelectiveRestore(icloud)
                           : null,
                       icon: const Icon(Icons.checklist_rtl, size: 18),
-                      label: Text(l.icloudRestoreSelective),
+                      label: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l.icloudRestoreSelective),
+                          if (!store.canUsePro) ...[
+                            const SizedBox(width: 6),
+                            buildProPill(),
+                          ],
+                        ],
+                      ),
                     ),
                     Align(
                       alignment: Alignment.center,

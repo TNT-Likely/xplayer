@@ -46,7 +46,7 @@ Widget buildProPill({String label = 'PRO', bool onFilled = false}) => Container(
   ),
 );
 
-/// Ensures full Pro access (iCloud sync, programme keyword tracking).
+/// Ensures full Pro access (cloud config snapshots & selective restore, programme keyword tracking).
 Future<bool> ensureProAccess(BuildContext context) async {
   final store = context.read<ProMembership>();
   if (store.canUsePro) return true;
@@ -58,7 +58,7 @@ Future<bool> ensureProAccess(BuildContext context) async {
   return store.canUsePro;
 }
 
-/// Ensures LAN/Cast Pro access (Wi-Fi sync apply, phone remote send, DLNA cast).
+/// Ensures LAN/Cast Pro access (LAN config sync apply, phone-to-TV remote URL push, DLNA cast).
 /// Pre-2.8.0 Production App Store users retain legacy LAN access automatically.
 Future<bool> ensureLanProAccess(BuildContext context) async {
   final store = context.read<ProMembership>();
@@ -257,18 +257,13 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                   const SizedBox(height: 10),
                   _benefitRow(
                     Icons.cloud_sync_outlined,
-                    l.proBenefitSyncTitle,
-                    l.proBenefitSyncDetail,
+                    l.proBenefitSnapshotTitle,
+                    l.proBenefitSnapshotDetail,
                   ),
                   _benefitRow(
-                    Icons.picture_in_picture_alt_outlined,
-                    l.proBenefitMiniTitle,
-                    l.proBenefitMiniDetail,
-                  ),
-                  _benefitRow(
-                    Icons.autorenew_rounded,
-                    l.proBenefitAutoRefreshTitle,
-                    l.proBenefitAutoRefreshDetail,
+                    Icons.devices_outlined,
+                    l.proBenefitLanTitle,
+                    l.proBenefitLanDetail,
                   ),
                   _benefitRow(
                     Icons.phonelink_outlined,
@@ -279,6 +274,11 @@ class _ProMembershipScreenState extends State<ProMembershipScreen> {
                     Icons.cast_connected_outlined,
                     l.proBenefitCastTitle,
                     l.proBenefitCastDetail,
+                  ),
+                  _benefitRow(
+                    Icons.bookmark_added_outlined,
+                    l.proBenefitTrackerTitle,
+                    l.proBenefitTrackerDetail,
                   ),
                   if (store.legacyLan && !store.canUsePro) ...[
                     const SizedBox(height: 8),
