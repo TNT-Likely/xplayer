@@ -1,40 +1,94 @@
 # XPlayer Pro 2.8.0
 
-2.8.0 在 iPhone、iPad 和 Mac 的 App Store 版本中加入节目工作台。月度、年度和永久会员解锁相同功能。Apple 商店包通过 `APPLE_MEMBERSHIP=true` 开启购买，GitHub 下载包使用社区模式。
+2.8.0 在 iPhone、iPad 和 Mac 的 App Store 版本中推出 **XPlayer Pro** 会员体系（覆盖跨设备工作流与节目工作台），同时优化空状态首次引导体验（一键加载示例源与剪贴板粘贴 URL 导入）。月度、年度和永久买断三种方案解锁完全相同的权益。Apple 商店包通过 `APPLE_MEMBERSHIP=true` 开启内购，GitHub 下载包保持社区模式。
 
-| 商店 | 月付 | 年付 | 永久买断 |
+- **商店文案、审核备注与提审清单**：[metadata.md](metadata.md)
+- **6.5" 商店营销截图（中英文共 6 张）**：[screenshots/exports/](screenshots/exports/)（[渲染脚本](screenshots/render.cjs) · [排版模板](screenshots/template.html) · [SHA-256](screenshots/exports/SHA256SUMS)）
+
+---
+
+## 定价与商品状态
+
+| 商店 | 月付（`monthly`） | 年付（`yearly`） | 永久买断（`lifetime`） |
 | --- | ---: | ---: | ---: |
 | 人民币基准 | ¥6 | ¥22 | ¥30 |
 | 香港 | HK$8 | HK$22 | HK$32 |
 | 台湾 | NT$30 | NT$90 | NT$120 |
 | 美国 | US$0.99 | US$2.99 | US$3.99 |
 
-价格来自 2026 年 11 月 27 日的 App Store Connect 商品档位。中国大陆区当日显示缺少 ICP 备案。运行时价格以 Apple 账户所在商店返回的金额为准。
+- **商品 ID**：`com.tntlikely.xplayer.pro.monthly`、`com.tntlikely.xplayer.pro.yearly`（同属 `XPlayer Pro` 订阅群组、同一级别）、`com.tntlikely.xplayer.pro.lifetime`（非消耗型一次买断）。
+- **审批状态**：3 个 IAP 商品均已为 **`APPROVED`**（2026-12-24 线上 App Store Connect 审计确认）。运行时价格以用户 Apple ID 所在地区商店返回的金额为准。
+- **定价策略**：永久买断方案置于首位并明确标注一次买断；以人民币基准价计，买断仅比年付多 ¥8，第五次月付时累计支出与买断持平。已有订阅用户购买永久前会看到取消续订提示。
+- **交易验证**：使用 StoreKit 2 在设备端验证 Apple 签名交易（支持 iOS / iPadOS 15、macOS 12 及以上），退款、到期与跨设备恢复均由 StoreKit 刷新，无需登录且不经过 XPlayer 服务器。
 
-## 权益与购买
+---
 
-- 工作台支持跨播放列表查找频道、按节目名查找正在播和即将播出的节目，以及保存关键词，持续查看最新节目单中的匹配场次。节目来自用户导入的 XMLTV。2.7.0 的播放、列表、收藏和基础节目单继续免费。
-- 月付和年付位于同一 `XPlayer Pro` 订阅群组、同一级别。商品 ID 分别是 `com.tntlikely.xplayer.pro.monthly` 和 `com.tntlikely.xplayer.pro.yearly`。永久商品 `com.tntlikely.xplayer.pro.lifetime` 是非消耗型内购。
-- 永久方案位于首位，明确标注一次买断。以基准价计算，买断比一年多 ¥8，第五次月付时累计支出与买断相同。月付和年付在选择时显示续订周期。已有订阅的用户购买永久前会看到取消续订的提示。
-- 使用 StoreKit 2 验证苹果签名交易，支持 iOS 或 iPadOS 15、macOS 12 及以上。退款、订阅到期和跨设备恢复通过 StoreKit 刷新。付款、价格和购买状态不经过 XPlayer 服务器。
-- 上线后可用 App Store Connect「销售和趋势」跟踪各商品首次购买、退款、收入和订阅续期。判断永久方案表现时，同时看新增付费人数和净收入。
+## Stage 1 权益边界（已修订）
 
-## 验证
+> [!IMPORTANT]
+> **Apple Guideline 4.10 合规边界**：XPlayer Pro 严格定位为 XPlayer 自研的**跨设备工作流、配置版本管理与节目追踪能力**，绝不表述为「为 iCloud 存储或系统同步付费」。iCloud 仅作为 Apple 系统级传输通道，Pro 解锁的是应用侧的多版本快照打包、历史管理与选择性恢复工作流。
 
-在项目指定的 Flutter 版本运行 `flutter test`。iOS 的 `RunnerTests.testStoreKitMembershipLifecycle` 使用 [本地 StoreKit 配置](../../../ios/RunnerTests/XPlayerPro.storekit) 验证购买、恢复、到期和退款。商品面向审核的操作入口是侧边栏的 XPlayer Pro 和节目工作台。
+### 免费基础能力（Free Baseline）
 
-审核可手动导入[演示播放列表](https://xplayer.beejz.com/sample-guide.m3u)，搜索 Bunny 并追踪关键词。示例使用测试视频和滚动的虚构节目表。用户自行导入后才会出现示例频道。
+以下能力面向所有用户持续免费提供，确保未付费用户即可获得完整的自有 M3U 播放体验：
 
-## 2.8.0 验收记录
+- 自有 M3U / M3U8 播放列表导入（URL、本地文件、剪贴板粘贴链接）及空状态一键加载示例源
+- 直播流畅播放与广泛格式/协议兼容
+- 频道分组、列表内搜索、频道收藏与基础 XMLTV 节目单（EPG）
+- 启动自动刷新播放列表、退出播放进入应用内小窗播放
+- 局域网同步预览、本机远程输入接收，以及本地 DLNA 设备发现
 
-- 正式构建由主分支 `751d2e1` 生成，两端均使用构建号 67。[Apple 签名构建与上传](https://github.com/TNT-Likely/xplayer/actions/runs/45910568173)
-- Flutter 回归 180 项通过。iOS 模拟器使用 Apple StoreKit Test 实际购买三个商品，并验证恢复、停止续订后到期、永久权益共存和退款撤权。macOS 已通过原生编译和签名上传。
-- 在 iPhone 17 Pro 模拟器从侧边栏购买月度会员，导入测试列表，搜索 Bunny、保存关键词、刷新节目单并打开追踪结果。继续购买永久时出现原订阅续费提示，完成后从会员页恢复成功。此流程使用 Xcode 本地交易环境。
-- 同一条发行流水线中，macOS 播放器独立包与解码检查通过。Windows 原生库下载失败，Linux 的 MP3 用例未通过。[Windows 构建日志](https://github.com/TNT-Likely/xplayer/actions/runs/45910568173/job/140217654335) · [Linux 解码日志](https://github.com/TNT-Likely/xplayer/actions/runs/45910568173/job/140217655643)
-- Apple 已接收三张 1206 × 2622 的商品审核截图。素材对应美国商店价格。[永久会员](review/pro-lifetime.png) · [年付](review/pro-yearly.png) · [月付](review/pro-monthly.png) · [节目追踪实测](review/studio-following.png)
+### XPlayer Pro 五项核心权益
 
-## 提审与发布
+1. **iCloud 多设备配置快照、版本历史与选择性恢复**：将播放列表、分组、收藏、EPG 与偏好打包为版本化快照，跨 Apple 设备浏览历史记录并按需选择恢复项。
+2. **局域网配置同步应用（LAN Config Sync Apply）**：将完整配置通过局域网应用至 Android TV、Windows、Linux 及其他 Apple 设备（同步预览继续免费）。
+3. **手机到电视远程推源（Phone-to-TV Remote URL Push）**：从 iPhone、iPad 或 Mac 向同一局域网内的电视/电脑端 XPlayer 推送播放列表 URL 与文本（接收端继续免费）。
+4. **DLNA 投屏播放（DLNA Casting）**：将直播流投送至本地网络中的 DLNA 智能电视与媒体渲染器（设备发现继续免费）。
+5. **节目工作台（Guide Studio）**：跨多个播放列表全局检索频道、按节目名查找直播/预告，并保存关键词持续追踪最新 XMLTV 节目单中的匹配场次。
 
-**当前发布设置为手动发布。** 2026 年 11 月 27 日 19:17（北京时间）回读 App Store Connect，iOS 和 macOS 2.8.0（67）均为 `MANUAL`。两端保留原审核单，iOS 正在排队，macOS 正在审核，月付、年付和永久商品都在排队。香港、美国和台湾公开商店均返回 2.7.0。会员权益重新确认后，再决定是否发布当前构建或提交新构建。
+### 2.8.0 前老用户权益保障（Grandfathering）
 
-2026 年 11 月 27 日 07:35（北京时间）核对，iOS 和 macOS 2.8.0（67）均已提交，发布方式为审核通过后自动发布。订阅群组、月付、年付和永久商品与 iOS 版本一同送审。三个商品均返回 `WAITING_FOR_REVIEW`，当时香港、台湾和美国公开商店仍显示 2.7.0。[提审回执与价格核对](submission.json)
+在 `2.8.0` 之前已安装 XPlayer 的老用户，升级后通过本地迁移状态与 StoreKit 2 `AppTransaction`（`originalApplicationVersion`）自动识别，**继续免费保留**「局域网配置同步应用」「手机到电视远程推源」与「DLNA 投屏」三项既有功能权益。
+
+---
+
+## 6.5" 商店营销截图（`1284 × 2778`）
+
+新设计了 3 组中英文共 6 张 6.5" iPhone 营销截图（不透明 RGB sRGB PNG，含 sRGB ICC 配置文件，无 Alpha 通道），突出「纯 BYO 播放器定位」「手机到 Android TV / PC 跨端同步」与「Pro 多端快照及节目追踪」：
+
+| 顺序 | 主题 | 简体中文（`zh-Hans`） | 英语美国（`en-US`） | 使用的实机截图 |
+| ---: | --- | --- | --- | --- |
+| 01 | 自有 M3U 播放与示例源 | [01-byo-m3u-zh.png](screenshots/exports/01-byo-m3u-zh.png) | [01-byo-m3u-en.png](screenshots/exports/01-byo-m3u-en.png) | `screenshots/player.png` 控件层 + 原创无版权 `2.7.0/source/header-art.png` 演示画面 |
+| 02 | 手机传源至电视与电脑 | [02-cross-device-zh.png](screenshots/exports/02-cross-device-zh.png) | [02-cross-device-en.png](screenshots/exports/02-cross-device-en.png) | `website/public/screenshots/remote-zh.png` / `remote-en.png` |
+| 03 | iCloud 多端快照与节目追踪 | [03-pro-sync-epg-zh.png](screenshots/exports/03-pro-sync-epg-zh.png) | [03-pro-sync-epg-en.png](screenshots/exports/03-pro-sync-epg-en.png) | `design/app-store/2.8.0/review/studio-following.png` |
+
+### 重新导出截图
+
+渲染脚本复用 `design/app-store/2.7.0` 锁定的 Playwright / Sharp 依赖与 Noto Sans SC 字体，在仓库根目录执行：
+
+```sh
+node design/app-store/2.8.0/screenshots/render.cjs
+```
+
+脚本会自动校验排版边界（无溢出、无重叠）、导出精确 `1284 × 2778` 不透明 sRGB PNG，并更新 [SHA256SUMS](screenshots/exports/SHA256SUMS)。
+
+---
+
+## 线上状态审计与历史记录
+
+### 2026-12-24 线上 App Store Connect 审计
+
+- **线上版本**：中国大陆及全球 173 个地区当前线上版本均为 `2.7.0`（iOS & macOS）。
+- **IAP 商品**：`monthly`（¥6）、`yearly`（¥22）、`lifetime`（¥30）三项均已 **`APPROVED`**。
+- **2.7.0 海浪创意素材**：`XPlayer-Header.png`、`XPlayer-Search-zh-Hans.png`、`XPlayer-Search-en-US.png` 三张均已 **`APPROVED`** 并于 2026-12-24 发布到线上 iOS `2.7.0`（4 个展示位均为 `ACTIVE`）；下一版提审草稿也必须在 `zh-Hans` 和 `en-US` 中全部重新关联。
+- **被拒草稿排查（iOS `2.7.1` build 68，2026-12-18 提交）**：当前状态 `REJECTED`（`UNRESOLVED_ISSUES`），通过只读 API 发现三项关键风险，均已列入 [metadata.md 的提审前必检清单](metadata.md#4-提审前必检清单pre-submission-checklist)：
+  1. 审核备注指向 `https://xplayer.beejz.com/sample-guide.m3u`，但因 `feature/apple-pro-membership` 尚未合并到 `main`，该地址实际返回官网 HTML 首页；
+  2. 原审核备注仅描述了节目工作台，未覆盖修订后的 5 项 Pro 权益与老用户保留规则，且 `whatsNew` 仅为泛化文案；
+  3. 被拒草稿将 `appInfo` 的 `zh-Hans` 应用名改成了 `XPlayer - Video Player`，需恢复为 `XPlayer - IPTV 播放器`。
+
+### 历史测试与首轮提审验收（2026-11-27 · build 67）
+
+- 正式构建由 `751d2e1` 生成，两端均使用构建号 67。[Apple 签名构建与上传](https://github.com/TNT-Likely/xplayer/actions/runs/45910568173)
+- Flutter 回归 180 项通过；iOS `RunnerTests.testStoreKitMembershipLifecycle` 使用 [本地 StoreKit 配置](../../../ios/RunnerTests/XPlayerPro.storekit) 实际验证购买、恢复、停止续订到期、永久权益共存和退款撤权；macOS 原生编译和签名上传通过。
+- Apple 已接收三张 1206 × 2622 的商品审核截图（美国商店价格）：[永久会员](review/pro-lifetime.png) · [年付](review/pro-yearly.png) · [月付](review/pro-monthly.png) · [节目追踪实测](review/studio-following.png)。
+- 历史提审回执与地区价格核对见 [submission.json](submission.json)。
