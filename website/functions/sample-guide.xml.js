@@ -3,9 +3,11 @@
 export function onRequestGet() {
   const hour = 3_600_000;
   const start = Math.floor(Date.now() / hour) * hour;
+  // The channel id must equal the playlist's tvg-id (matched case-insensitively).
+  // XPlayer shows the tvg-id as the channel label, so it is the readable name.
   const channels = [
-    ['sample.bunny', 'Big Buck Bunny', ['Bunny — Opening', 'Bunny — Animation Showcase']],
-    ['sample.steel', 'Tears of Steel', ['Steel — Studio Session', 'Steel — Visual Effects']],
+    ['Big Buck Bunny', 'Big Buck Bunny', ['Bunny — Opening', 'Bunny — Animation Showcase']],
+    ['Tears of Steel', 'Tears of Steel', ['Steel — Studio Session', 'Steel — Visual Effects']],
   ];
   const xmlTime = ms => new Date(ms).toISOString().slice(0, 19).replace(/[-:T]/g, '') + ' +0000';
   const elements = ['<?xml version="1.0" encoding="UTF-8"?>', '<tv generator-info-name="XPlayer sample guide">'];
