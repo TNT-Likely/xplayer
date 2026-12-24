@@ -1,10 +1,10 @@
 # XPlayer 2.8.0 · App Store 元数据、审核备注与提审清单
 
-本文件用于 iOS / iPadOS / macOS `2.8.0`（或后续接替被拒 `2.7.1` 草稿的新版本）的 App Store Connect 上架填写，所有文案均已按苹果字符上限核验，可直接复制粘贴。
+本文件记录 iOS / iPadOS / macOS `2.8.0` 在 App Store Connect 实际提审的元数据（**2026-12-24 已提交两端送审**，build 70），所有文案均已按苹果字符上限核验。下文内容与后台草稿逐字一致，可直接复制粘贴。
 
-> [!WARNING]
-> **必须核查中文应用名称！**
-> 2026-12-24 审计线上 App Store Connect 发现，2026-12-18 被拒的 iOS `2.7.1`（build 68）草稿将 `appInfo` 的 `zh-Hans` 名称改为了 `XPlayer - Video Player`。提审前务必将简体中文应用名称恢复为线上 `2.7.0` 正在使用的 **`XPlayer - IPTV 播放器`**。
+> [!IMPORTANT]
+> **简体中文应用名保持备案登记名 `XPlayer - Video Player`。**
+> `appInfo` 的 `zh-Hans` 名称在 2026-12-17 为对齐 ICP 备案（`浙ICP备2025214907号-6A` 登记的 APP 名称）改成了 `XPlayer - Video Player`，会随 2.8.0 一起发布。2026-12-24 提审前经确认**保持该名称**；改回 `XPlayer - IPTV 播放器` 会与备案登记名不一致，有再次触发国区下架的风险，不要擅自改回。
 
 ---
 
@@ -12,22 +12,22 @@
 
 | 字段 | 苹果上限 | 简体中文（`zh-Hans`）实测 | 英语美国（`en-US`）实测 |
 | --- | ---: | ---: | ---: |
-| App Name | 30 | 18 | 21 |
+| App Name | 30 | 22 | 21 |
 | Subtitle | 30 | 20 | 29 |
 | Promotional Text | 170 | 107 | 154 |
 | Keywords | 100 | 69 | 91 |
-| Description | 4000 | 1512 | 3412 |
+| Description | 4000 | 1600 | 3500 |
 | What's New | 4000 | 459 | 1251 |
-| App Review Notes | 4000 | — | 3495 |
+| App Review Notes | 4000 | — | 3517 |
 
 ---
 
 ## 1. 简体中文（`zh-Hans`）· iOS & macOS
 
-### 应用名称（App Name · 18 / 30）
+### 应用名称（App Name · 22 / 30 · 备案登记名）
 
 ```text
-XPlayer - IPTV 播放器
+XPlayer - Video Player
 ```
 
 ### 副标题（Subtitle · 20 / 30）
@@ -81,6 +81,8 @@ XPlayer Pro 解锁 XPlayer 自研的跨设备工作流、配置版本管理与�
 • 提供月度订阅（¥6/月）、年度订阅（¥22/年）及一次买断永久版（¥30），三种方案解锁完全相同的 Pro 权益。实际价格以 App Store 商店显示为准。
 • 确认购买后将通过您的 Apple ID 账户扣款。订阅方案会在当前周期结束前 24 小时内自动续订，您可随时在系统「设置 > Apple ID > 订阅」中管理或取消续订。
 • 隐私政策与使用条款可在应用内「XPlayer Pro」页面及官网 xplayer.beejz.com 查阅。
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### 此版本的新增内容（What's New）
@@ -155,6 +157,8 @@ SUBSCRIPTION & PURCHASE TERMS
 • Choose Monthly, Annual, or One-Time Lifetime access—every option unlocks the complete Pro feature set. Prices are shown in your local currency inside the App Store.
 • Payment is charged to your Apple ID account at confirmation of purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Settings > Apple ID > Subscriptions.
 • Privacy Policy and Terms of Use are available inside the XPlayer Pro screen and at https://xplayer.beejz.com.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ```
 
 ### What's New (`whatsNew`)
@@ -170,76 +174,50 @@ SUBSCRIPTION & PURCHASE TERMS
 
 ---
 
-## 3. App Review Notes（完整英文审核备注 · 可直接粘贴）
+## 3. App Review Notes（实际提审的英文审核备注 · 3517 字符）
 
-> 下方正文严格控制在 4000 字符以内（实测 3495 字符），可直接整段粘贴到 App Store Connect 的 `Review Notes` 字段。
+> 订阅类应用的描述里必须带 Terms of Use (EULA) 链接（2.7.1 曾因缺失被拒）；末尾一段是对上次「启动后崩溃」拒审的如实说明。
 
 ```text
-OVERVIEW & CONTENT POLICY
-XPlayer is a pure Bring-Your-Own-Playlist (M3U/M3U8) media player. It does not bundle, host, or supply any copyrighted TV channels or streaming services, and requires no user account or login.
+XPlayer is a Bring-Your-Own-Playlist (M3U/M3U8) player. It does not bundle, host, or sell any TV channels or streaming services, and requires no account or login. This build (2.8.0) contains every XPlayer Pro feature described below. The demo playlist URL in these notes serves a valid M3U file with a rolling fictional XMLTV guide.
 
-1. QUICK DEMO PLAYBACK (TWO OPTIONS — NO LOGIN REQUIRED)
-• Option A (1-Tap Empty State): On a fresh install, tap "Load Sample Playlist" right on the empty home screen (you can also test direct clipboard URL import via the "Paste URL" action). This loads an open-license Big Buck Bunny demo stream together with a rolling fictional XMLTV programme guide.
-• Option B (Manual URL Import): Open Playlist Management -> Add Playlist URL and enter:
-  https://xplayer.beejz.com/sample-guide.m3u
-  Its url-tvg header automatically references https://xplayer.beejz.com/sample-guide.xml.
+1. QUICK DEMO PLAYBACK (NO LOGIN)
+• Option A (1 tap): On a fresh install, tap "Load Sample Playlist" on the empty home screen. It imports two openly licensed sample streams (Big Buck Bunny, Tears of Steel) and their guide.
+• Option B (manual URL): Open the sidebar, tap the + (Add Playlist) button in the playlist section and paste:
+https://xplayer.beejz.com/sample-guide.m3u
+Its header references https://xplayer.beejz.com/sample-guide.xml.
 
-2. FREE BASELINE VERIFICATION (WITHOUT PURCHASING PRO)
-Without purchasing any in-app purchase, please confirm that all core features work freely:
-• M3U/M3U8 import (URL, local file, clipboard paste, and 1-tap sample playlist)
-• Live stream playback, channel grouping, in-list search, favorites, and basic XMLTV EPG
-• Startup auto-refresh and in-app mini-player on exiting playback
-• LAN sync preview, remote input receiver mode, and DLNA renderer discovery
+2. FREE BASELINE (NO PURCHASE NEEDED)
+Playlist import (URL, local file, clipboard paste, 1-tap sample), playback, channel grouping, in-list search, favorites, basic XMLTV EPG, startup auto-refresh, in-app mini-player, LAN Sync preview, Remote Input receiving, and DLNA renderer discovery all work without a purchase.
 
-3. TESTING XPLAYER PRO (STOREKIT 2 — ALL 3 IAPs ALREADY APPROVED)
-Open Sidebar -> XPlayer Pro (or tap any Pro entry point) to view Monthly (com.tntlikely.xplayer.pro.monthly), Annual (com.tntlikely.xplayer.pro.yearly), and One-Time Lifetime (com.tntlikely.xplayer.pro.lifetime) plans. All three plans unlock the exact same feature set. Transactions are verified locally on-device using StoreKit 2 with no custom backend or login.
-After purchasing with a Sandbox / StoreKit test account, please verify:
-1) iCloud Multi-Device Snapshots & Selective Restore: Open Cloud Backup / Snapshots -> create a versioned configuration snapshot, inspect snapshot history, and run selective restore (choose playlists, favorites, or settings).
-2) LAN Config Sync Apply: Open LAN Sync -> preview works free; Pro unlocks applying configuration sync to peer XPlayer instances on the local network (Android TV, Windows, Linux, or another Apple device).
-3) Phone-to-TV Remote URL Push: Open Remote Input -> receiving works free; Pro unlocks sending playlist URLs/text to another XPlayer device on the local network.
-4) DLNA Casting: Open the Cast action -> discovering local DLNA renderers works free; Pro unlocks casting playback to a discovered DLNA renderer.
-5) Guide Studio (Cross-List Search & Keyword Tracking): Open Sidebar -> Guide Studio -> search "Bunny" under Channels and Shows, save "Bunny" as a followed keyword, refresh EPG, and view matching live/upcoming broadcasts under Following.
-Also verify "Restore Purchases" on the XPlayer Pro screen.
+3. XPLAYER PRO (STOREKIT 2 - ALL 3 PRODUCTS ALREADY APPROVED)
+Open Sidebar -> XPlayer Pro. Monthly (com.tntlikely.xplayer.pro.monthly) and Yearly (com.tntlikely.xplayer.pro.yearly) are auto-renewable subscriptions at the same level; Lifetime (com.tntlikely.xplayer.pro.lifetime) is a non-consumable. All three unlock the same features. The screen shows the price, "Restore purchases", "Terms of Use" (Apple standard EULA) and "Privacy Policy". Purchases are verified on-device by StoreKit 2; there is no backend or login.
+With a Sandbox account, after purchasing, please verify:
+1) Cloud Snapshots: Sidebar -> Cloud Snapshots -> save a snapshot of playlists, favorites, tracked keywords and settings, browse its history, and selectively restore items. Needs an iCloud account signed in on the device.
+2) LAN Sync: Sidebar -> LAN Sync -> previewing another device's configuration is free; "Apply" (syncing it to this device) needs Pro.
+3) Remote Input: Sidebar -> Remote Input -> receiving is free; sending a playlist URL or text to another XPlayer device needs Pro.
+4) Cast: in the player, tap "Cast" -> discovering DLNA renderers is free; starting casting needs Pro.
+5) Guide Studio: Sidebar -> Guide Studio -> "Channels" searches across all playlists; in "Shows" search "Bunny" and follow the keyword; "Following" lists matching broadcasts.
 
-4. PRE-2.8.0 LEGACY USER GRANDFATHERING
-Users upgrading from a version prior to 2.8.0 are automatically detected via local migration / StoreKit 2 AppTransaction (originalApplicationVersion) and retain complimentary access to LAN sync apply, remote URL push, and DLNA casting without purchasing Pro.
+4. LEGACY USERS
+Users who installed XPlayer before 2.8.0 are detected locally (StoreKit 2 AppTransaction originalApplicationVersion and a local migration flag) and keep LAN Sync apply, Remote Input sending and Cast without purchasing.
 
-5. GUIDELINE 4.10 COMPLIANCE NOTE
-XPlayer Pro does NOT charge users for Apple's iCloud storage or basic OS sync. Pro unlocks XPlayer's own application-level cross-device workflow suite: structured multi-snapshot packaging, snapshot version history, selective restore UI, cross-platform LAN config sync to non-Apple TV/PC clients, remote URL pushing, DLNA casting, and Guide Studio programme tracking.
+5. GUIDELINE 4.10 NOTE
+XPlayer Pro does not charge for Apple iCloud storage or OS features. Pro unlocks XPlayer's own cross-device workflow: snapshot packaging, version history and selective restore UI, cross-platform LAN config sync to non-Apple TV/PC clients, remote URL push, DLNA casting, and Guide Studio tracking. iCloud key-value storage is only a transport.
+
+NOTE ON THE PREVIOUS REJECTION
+An earlier submission was rejected for a crash after launch. That binary did not contain the XPlayer Pro features described in its notes, and its demo URL did not return a playlist. We could not reproduce the reported crash with that code: it is identical to our live version 2.7.0, which shows no crash reports. Launch and every flow above were retested from the same source as this build on iPhone and iPad simulators (iOS 26.5) and on macOS.
 ```
 
 ---
 
-## 4. 提审前必检清单（Pre-Submission Checklist）
+## 4. 提审执行记录（2026-12-24）
 
-提审新版本前，务必按顺序逐项完成并打勾确认：
-
-- [ ] **1. 先合并 PR 到 `main` 并验证示例源可访问**
-  - 确保 `feature/apple-pro-membership` 已合并至 `main`，且 Cloudflare Pages 完成自动部署，使 `sample-guide.m3u` 与 `sample-guide.xml` 正式上线（解决 `2.7.1` build 68 审核时该 URL 返回官网首页 HTML 的致命问题）。
-  - 执行以下命令核验返回头部：
-    ```sh
-    curl -fsSL https://xplayer.beejz.com/sample-guide.m3u | head -n 5
-    curl -fsSL https://xplayer.beejz.com/sample-guide.xml | head -n 5
-    ```
-  - 确认 `sample-guide.m3u` 首行是 **`#EXTM3U`**（绝不能是 `<!DOCTYPE html>`），且 `sample-guide.xml` 首行是 `<?xml` 或 `<tv`。
-
-- [ ] **2. 核对 App Store Connect 解决中心（Resolution Center）历史拒审详情**
-  - 打开 App Store Connect → iOS `2.7.1`（build 68，2026-12-18 提交，状态 `REJECTED` / `UNRESOLVED_ISSUES`）的 Resolution Center，逐条阅读 Apple 审核员的原始拒审理由与截图/附件。
-  - 确认每一条指出过的问题都已在新构建、元数据与本页英文 `Review Notes` 中逐一回应并彻底解决。
-
-- [ ] **3. 核查 2027-01-31 中国大陆合规 / AIGC 声明提示**
-  - 检查 App Store Connect 后台关于 **`2027-01-31`** 截止的中国大陆合规 / AIGC 声明提示（以及中国大陆区 ICP 备案/上架状态），按实际情况如实完成声明（XPlayer 无生成式 AI 内容，属纯本地/网络媒体播放器），避免影响中国大陆区审核或上架状态。
-
-- [ ] **4. 核对并恢复简体中文应用名称**
-  - 在 App Store Connect → `App 信息（App Information）` 检查简体中文（`zh-Hans`）名称，确保已从被拒草稿中的 `XPlayer - Video Player` **恢复为 `XPlayer - IPTV 播放器`**；检查英语（`en-US`）名称为 `XPlayer - IPTV Player`。
-  - 同步按本文件第 1、2 节更新 `zh-Hans` 与 `en-US` 的副标题、宣传文本、关键词、描述与 `What's New`。
-
-- [ ] **5. 为新版本草稿重新关联 3 张已获批的 2.7.0 海浪创意素材**
-  - 3 张海浪素材（`XPlayer-Header.png`、`XPlayer-Search-zh-Hans.png`、`XPlayer-Search-en-US.png`）已获批并于 2026-12-24 发布到线上 iOS `2.7.0`（4 个展示位均为 `ACTIVE`）。
-  - **重要**：在下一版 iOS 版本草稿中，必须同样在 **`zh-Hans`** 和 **`en-US`** 两种语言下为产品页标题和搜索结果共 **4 个展示位** 关联这 3 张已获批素材，避免新版本上线后素材丢失。原件位置：[2.7.0/exports/](../2.7.0/exports/)。
-
-- [ ] **6. 上传 6 张全新 6.5" iPhone 营销截图（`APP_IPHONE_65` · `1284 × 2778`）**
-  - 截图位于 [screenshots/exports/](screenshots/exports/)，均为不透明 RGB sRGB PNG（无 Alpha 通道，含 sRGB ICC 配置文件）：
-    - **`zh-Hans`**：`01-byo-m3u-zh.png`、`02-cross-device-zh.png`、`03-pro-sync-epg-zh.png`
-    - **`en-US`**：`01-byo-m3u-en.png`、`02-cross-device-en.png`、`03-pro-sync-epg-en.png`
-  - 同时确认 3 个已获批的 IAP 商品（`com.tntlikely.xplayer.pro.monthly` / `yearly` / `lifetime`）均保持 `APPROVED` 且在目标版本下可见可用，并核对发布方式（`MANUAL` 或 `AFTER_APPROVAL`）。
+- [x] **合并 PR 到 `main` 并验证示例源**：[PR #60](https://github.com/TNT-Likely/xplayer/pull/60) 与 [PR #61](https://github.com/TNT-Likely/xplayer/pull/61) 已合并；线上 `sample-guide.m3u` 首行 `#EXTM3U`，`sample-guide.xml` 返回合法 XMLTV，两者频道 id 一致（`Big Buck Bunny` / `Tears of Steel`）。
+- [x] **被拒原文**：① 描述缺 Terms of Use (EULA) 链接；② 「App 启动后崩溃」（自动消息，无附件）。崩溃未能复现（该二进制与线上 2.7.0 同代码，后者近 90 天零崩溃）；已在 iOS 26.5 的 iPhone / iPad 模拟器与 macOS 上按审核路径回归。
+- [x] **合规声明**：`2027-01-31` 是账号级通用横幅；XPlayer 的安全评估与 AIGC 申报均为「否」且 Active，ICP 备案号已存入，无需操作。
+- [x] **简体中文应用名**：保持备案登记名 `XPlayer - Video Player`（见文首说明）。
+- [x] **描述含 EULA 链接**：两端 `zh-Hans` / `en-US` 均已写入。
+- [x] **签名**：App ID 启用 iCloud（键值存储），重新生成 iOS / macOS 分发描述文件并更新 CI secrets 后，build 70 上传成功并挂到两端 2.8.0。
+- [x] **6.5" 截图与创意素材**：两个语言各 3 张新图已替换旧的 `6.5-*`；iOS 两个语言均已关联已过审的海浪标题图与搜索结果图。
+- [x] **提交**：两端送审单已于 2026-12-24 14:56 UTC 提交（`WAITING_FOR_REVIEW`），发布方式为过审自动发布。

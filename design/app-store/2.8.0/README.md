@@ -81,10 +81,9 @@ node design/app-store/2.8.0/screenshots/render.cjs
 - **线上版本**：中国大陆及全球 173 个地区当前线上版本均为 `2.7.0`（iOS & macOS）。
 - **IAP 商品**：`monthly`（¥6）、`yearly`（¥22）、`lifetime`（¥30）三项均已 **`APPROVED`**。
 - **2.7.0 海浪创意素材**：`XPlayer-Header.png`、`XPlayer-Search-zh-Hans.png`、`XPlayer-Search-en-US.png` 三张均已 **`APPROVED`** 并于 2026-12-24 发布到线上 iOS `2.7.0`（4 个展示位均为 `ACTIVE`）；下一版提审草稿也必须在 `zh-Hans` 和 `en-US` 中全部重新关联。
-- **被拒草稿排查（iOS `2.7.1` build 68，2026-12-18 提交）**：当前状态 `REJECTED`（`UNRESOLVED_ISSUES`），通过只读 API 发现三项关键风险，均已列入 [metadata.md 的提审前必检清单](metadata.md#4-提审前必检清单pre-submission-checklist)：
-  1. 审核备注指向 `https://xplayer.beejz.com/sample-guide.m3u`，但因 `feature/apple-pro-membership` 尚未合并到 `main`，该地址实际返回官网 HTML 首页；
-  2. 原审核备注仅描述了节目工作台，未覆盖修订后的 5 项 Pro 权益与老用户保留规则，且 `whatsNew` 仅为泛化文案；
-  3. 被拒草稿将 `appInfo` 的 `zh-Hans` 应用名改成了 `XPlayer - Video Player`，需恢复为 `XPlayer - IPTV 播放器`。
+- **被拒原因（Resolution Center 原文，2026-12-24 读到）**：iOS `2.7.1`（build 68，2026-12-18 提交）有两条：① App 提供自动续期订阅，但商店描述里没有 Terms of Use (EULA) 链接；② 「The app crashed after the initial launch」（自动消息，无崩溃日志附件）。build 68 的代码与线上 2.7.0 相同且后者近 90 天零崩溃，崩溃未能复现；当时草稿的审核备注仍是 Pro 会员版步骤、示例地址返回 HTML。2.8.0 已补 EULA 链接、让备注与构建一致、修复示例地址，并在 iOS 26.5 的 iPhone / iPad 模拟器与 macOS 上按审核路径回归。
+- **签名**：App ID `com.tntlikely.xplayer` 于 2026-12-24 启用 iCloud（键值存储），iOS / macOS 分发描述文件已重新生成并更新 CI secrets——此前带 iCloud 权限的构建从未成功归档过。
+- **提审**：两端 2.8.0（build 70）已于 2026-12-24 提交送审，过审自动发布；简体中文应用名保持备案登记名 `XPlayer - Video Player`。
 
 ### 历史测试与首轮提审验收（2026-11-27 · build 67）
 
