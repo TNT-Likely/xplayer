@@ -4,7 +4,7 @@
 
 <p align="center">A cross-platform IPTV / M3U player · Android (phone/tablet/TV) · iOS / iPad · macOS · Windows · Linux</p>
 
-<p align="center">Works out of the box with built-in <a href="https://github.com/iptv-org/iptv">iptv-org</a> public playlists, with <b>channel grouping &amp; search</b>, EPG, favorites, and <b>phone-to-TV remote text input</b>.</p>
+<p align="center">Play your own M3U/M3U8 playlists (non-store GitHub Releases also retain optional <a href="https://github.com/iptv-org/iptv">iptv-org</a> public lists), with <b>channel grouping &amp; search</b>, EPG, favorites, <b>cross-ecosystem LAN sync</b>, and <b>phone-to-TV remote URL push</b>.</p>
 
 <p align="center">
   <a href="https://github.com/TNT-Likely/xplayer/releases/latest"><img src="https://img.shields.io/github/v/release/TNT-Likely/xplayer?style=flat-square&color=brightgreen" alt="Latest release"></a>
@@ -20,7 +20,9 @@
 
 ## ✨ Features
 
-- 📺 **Built-in channels, zero setup** — ships with [iptv-org](https://github.com/iptv-org/iptv) public playlists; auto-loads China on first launch, plus one-tap presets for All / HK / TW / SG / US / UK / JP / KR + Sports / News / Movies. You can also import any M3U/M3U8 (local file or URL).
+- 📺 **Bring your own M3U/M3U8 + optional public lists (GitHub Releases)** — import any M3U/M3U8 (local file or URL). The **App Store edition is a pure player with no built-in channels** (bring your own playlists); non-store GitHub Releases builds (Android / Android TV / Windows / Linux, etc.) retain optional [iptv-org](https://github.com/iptv-org/iptv) public presets (auto-loads China on first launch, plus one-tap presets for All / HK / TW / SG / US / UK / JP / KR and Sports / News / Movies).
+- 🔁 **Cross-ecosystem workflow (iPhone / Mac ↔ Android TV / Windows / Linux)** — manage playlists on iPhone / Mac and sync playlists, proxy, favorites, and settings over LAN to Android TV / Windows / Linux (with per-item preview before applying), or use **Phone → TV Remote Input** to push long M3U / EPG URLs directly to your TV in real time (delete key included).
+- ☁️ **Optional Apple Pro cross-device features (App Store build)** — the App Store edition offers optional XPlayer Pro for iCloud multi-snapshot backup & selective restore, LAN sync, phone-to-TV URL push, DLNA cast, and programme keyword tracking (core playback, playlist management, startup auto-refresh, and in-app mini player stay free; GitHub Releases builds are completely free).
 - 🖼️ **Sharper picture on TV** — a built-in native player engine on Android renders to the TV's hardware video plane (SurfaceView), tapping into the TV's VPP / upscaling for a noticeably crisper image than plain texture rendering; switch back anytime in settings.
 - 🔊 **Fixes "video but no sound"** — bundled FFmpeg audio decoding adds AC-3 / E-AC-3 / DTS / MP2 and other codecs many devices can't decode in hardware.
 - 🎚️ **Quality selection** — pick the resolution (1080P/720P/…) for multi-bitrate streams.
@@ -29,10 +31,8 @@
 - 🗓️ **EPG** — XMLTV programme guide support.
 - ⭐ **Favorites + 🕘 Recently played** — quick rows on the home screen (recently-played spans playlists).
 - 😴 **Sleep timer** — auto-stop playback after a set time.
-- 🔁 **LAN config sync** — pull playlists / proxy / favorites / settings from another device on the same Wi-Fi, with a per-item preview before applying.
 - 📊 **Playback info panel** — real-time diagnostics: resolution / codec / bitrate / frame rate / buffer / dropped frames / decoder.
 - 🖥️ **Every platform** — Android (phone/tablet), Android TV, iOS / iPad, macOS, Windows, Linux from one codebase.
-- 📱 **Phone → TV remote input** — your phone auto-discovers the TV on the LAN and types remotely with real-time sync (delete key included).
 - 🌐 **Localized** — English / 中文.
 
 ## 📸 Preview
@@ -67,7 +67,11 @@
 <details>
 <summary><b>🚀 Install</b></summary>
 
-**iOS / iPad / macOS** are on the [App Store](https://apps.apple.com/app/id6783271337) (currently available outside mainland China only — a mainland China listing needs an ICP filing whose quota is used up; you can help cover the filing and server costs by [donating](#-donate)). For other platforms, grab a build from [Releases](https://github.com/TNT-Likely/xplayer/releases):
+**iOS / iPad / macOS** are available on the [App Store](https://apps.apple.com/app/id6783271337) (**worldwide, including mainland China**). The App Store edition is a pure player requiring your own M3U/M3U8 playlists (no built-in channels), with optional **XPlayer Pro** cross-device features (iCloud multi-snapshot backup & selective restore, LAN sync, phone-to-TV URL push, DLNA cast, and programme keyword tracking).
+
+**Cross-ecosystem workflow**: manage playlists on iPhone / Mac (App Store) and pair with [Releases](https://github.com/TNT-Likely/xplayer/releases) builds on Android TV / Windows / Linux (which retain optional `iptv-org` public lists) — sync configs over LAN or push playlist URLs straight to your TV and desktop.
+
+For other platforms, grab a build from [Releases](https://github.com/TNT-Likely/xplayer/releases):
 
 - **Android / Android TV / tablet** (split per ABI for smaller size):
   - `xplayer-<version>-arm64-v8a.apk` — most phones / tablets / TV boxes (**recommended**)
@@ -75,18 +79,18 @@
   - `xplayer-<version>-x86_64.apk` — emulators / x86 devices
   - `xplayer-<version>-universal.apk` — fallback if you're unsure
 - **Windows**: `xplayer-windows-x64.zip`
-- **macOS**: [Download on the App Store](https://apps.apple.com/app/id6783271337) (recommended); or `xplayer-macos.dmg` (see FAQ for first launch)
+- **macOS**: [Download on the App Store](https://apps.apple.com/app/id6783271337) (worldwide incl. mainland China, recommended); or `xplayer-macos.dmg` (see FAQ for first launch)
 - **Linux**: `xplayer-linux-x64.tar.gz`
-- **iOS / iPad**: [Download on the App Store](https://apps.apple.com/app/id6783271337) (recommended); or the [TestFlight beta](https://testflight.apple.com/join/BD5BMpqe) / the unsigned ipa in Releases
+- **iOS / iPad**: [Download on the App Store](https://apps.apple.com/app/id6783271337) (worldwide incl. mainland China, recommended); or the [TestFlight beta](https://testflight.apple.com/join/BD5BMpqe) / the unsigned ipa in Releases
 
 </details>
 
 <details>
 <summary><b>🕹️ Usage</b></summary>
 
-1. Open the app — it auto-loads the built-in iptv-org China playlist on first run.
-2. Use the search bar / group chips to find channels fast, and ⭐ favorite the ones you watch; the drawer's **Recommended Sources** adds more presets or imports your own M3U; **manage / edit / delete sources on the "Playlist" page**.
-3. On a TV, open **Remote Input** on your phone to discover the TV and type remotely.
+1. **Add a playlist**: the App Store edition is a pure player — open **Playlists** to import your own M3U/M3U8 (URL or local file). Non-store GitHub Releases builds auto-load the optional iptv-org China playlist on first run, and you can add more presets from **Recommended Sources** in the drawer.
+2. **Browse & manage**: use the search bar / group chips to find channels fast, and ⭐ favorite the ones you watch; **manage / edit / delete sources on the "Playlist" page**.
+3. **Sync & push across devices**: organize playlists on iPhone / Mac, then use **LAN Sync** to transfer playlists, favorites, and settings to Android TV / Windows / Linux, or open **Remote Input** on your phone to push long URLs directly to your TV.
 
 </details>
 
@@ -114,7 +118,7 @@ flutter build linux --release            # Linux
 
 ## ⚖️ Disclaimer
 
-XPlayer is a **player**. It does not host or provide any stream. The built-in presets come from the open-source [iptv-org/iptv](https://github.com/iptv-org/iptv) project — publicly aggregated, publicly accessible stream URLs that the app fetches from upstream at runtime (no bundled copy). Please use it for personal, lawful purposes only; report any infringing link upstream to iptv-org for removal.
+XPlayer is a **player**. It does not host or provide any stream. The App Store edition includes no built-in channels and only plays M3U/M3U8 playlists you import yourself. Optional public presets in non-store GitHub Releases builds come from the open-source [iptv-org/iptv](https://github.com/iptv-org/iptv) project — publicly aggregated, publicly accessible stream URLs that the app fetches from upstream at runtime (no bundled copy). Please use it for personal, lawful purposes only; report any infringing link upstream to iptv-org for removal.
 
 <details>
 <summary>❓ FAQ</summary>
@@ -137,4 +141,4 @@ If you find this project useful, buy the developer a coffee ☕
 
 ## 📄 License
 
-Released under the [MIT](LICENSE) license. Built-in playlists come from the open-source [iptv-org/iptv](https://github.com/iptv-org/iptv) project (The Unlicense).
+Released under the [MIT](LICENSE) license. Optional public playlists in non-store GitHub Releases builds come from the open-source [iptv-org/iptv](https://github.com/iptv-org/iptv) project (The Unlicense).
