@@ -1,4 +1,10 @@
+import 'dart:async';
 import 'dart:io';
+
+import 'package:xplayer_storekit/xplayer_storekit.dart';
+import 'package:xplayer/presentation/screens/guide_studio.dart';
+import 'package:xplayer/presentation/screens/pro_membership.dart';
+import 'package:xplayer/utils/url_utils.dart';
 
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -7,6 +13,7 @@ import 'package:xplayer/data/models/playlist_model.dart';
 // 导入 FavoritesRepository
 import 'package:xplayer/presentation/screens/playlist.dart';
 import 'package:xplayer/presentation/screens/epg_screen.dart';
+import 'package:xplayer/presentation/screens/icloud_sync_screen.dart';
 import 'package:xplayer/presentation/screens/lan_sync_open_screen.dart';
 import 'package:xplayer/presentation/screens/lan_sync_screen.dart';
 import 'package:xplayer/presentation/widgets/recent_played_widget.dart';
@@ -43,7 +50,9 @@ import 'package:xplayer/presentation/widgets/theme_color_dialog.dart';
 import 'package:xplayer/shared/theme/theme_settings.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.storeBuild = kStoreBuild});
+
+  final bool storeBuild;
 
   @override
   _HomeScreenState createState() => _HomeScreenState();
@@ -52,6 +61,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   String _version = 'Loading...';
+  bool _importingSample = false;
 
   @override
   void initState() {
@@ -61,12 +71,11 @@ class _HomeScreenState extends State<HomeScreen> {
     // 数据已在启动屏加载，这里只需启动远程输入服务
     final globalProvider = Provider.of<GlobalProvider>(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!globalProvider.isMobile) {
-        try {
-          await Provider.of<RemoteProvider>(context, listen: false)
-              .startServer(serviceName: 'XPlayer TV');
-        } catch (_) {}
-      }
+      try {
+        await globalProvider.loadDeviceInfo();
+        if (!mounted || globalProvider.isMobile) return;
+        await context.read<RemoteProvider>().startServer(serviceName: 'XPlayer TV');
+      } catch (_) {}
     });
   }
 
@@ -92,7 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // 添加播放列表弹窗
-  void _showAddDialog(BuildContext context) {
+  void _showAddDialog(BuildContext context, {Playlist? initialPlaylist}) {
     final mediaProvider = Provider.of<MediaProvider>(context, listen: false);
     final localizations = AppLocalizations.of(context)!;
 
@@ -101,10 +110,11 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (BuildContext context2) {
         return PlaylistDialog(
           isNew: true,
+          initialPlaylist: initialPlaylist,
           onSuccess: (Playlist playlist) async {
             final id = playlist.id!;
 
-            if (id != '-1') {
+            if (id != -1) {
               showToast(localizations.updatingChannels);
             }
 
@@ -118,6 +128,67 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       },
     );
+  }
+
+  /// 仅在用户显式点击「粘贴 M3U 链接导入」时读取剪贴板，避免 iOS 16+ 无端弹粘贴横幅。
+  Future<void> _pasteM3uFromClipboard(BuildContext context) async {
+    final localizations = AppLocalizations.of(context)!;
+    ClipboardData? data;
+    try {
+      data = await Clipboard.getData(Clipboard.kTextPlain);
+    } catch (_) {
+      data = null;
+    }
+    if (!context.mounted) return;
+    final url = extractHttpUrlFromClipboardText(data?.text);
+    if (url == null) {
+      showToast(localizations.pasteM3uClipboardEmpty);
+      return;
+    }
+    final suggestedName = suggestPlaylistNameFromUrl(
+      url,
+      fallback: localizations.playlist,
+    );
+    _showAddDialog(
+      context,
+      initialPlaylist: Playlist(name: suggestedName, url: url),
+    );
+  }
+
+  /// 商店包空态一键导入公开演示源（2 个演示流 + 滚动 EPG），内置防双击与状态反馈。
+  Future<void> _loadSamplePlaylist(BuildContext context) async {
+    if (_importingSample) return;
+    final mediaProvider = Provider.of<MediaProvider>(context, listen: false);
+    final localizations = AppLocalizations.of(context)!;
+    setState(() => _importingSample = true);
+    try {
+      showToast(localizations.updatingChannels);
+      final playlist = await mediaProvider.addOrGetPlaylistByUrl(
+        localizations.emptySamplePlaylistName,
+        kSampleGuidePlaylistUrl,
+      );
+      final id = playlist.id;
+      if (id != null) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('lastSelectedPlaylistId', id.toString());
+        await mediaProvider.updateCurrentPlaylist(id);
+      }
+      hideToast();
+      if (mediaProvider.channels.isNotEmpty) {
+        unawaited(mediaProvider.refreshProgrammes().catchError((_) {}));
+        showToast(localizations.channelsUpdatedSuccessfully);
+      } else {
+        showToast(localizations.loadingFailed);
+      }
+    } catch (e, s) {
+      hideToast();
+      Logger.error('加载示例测试源失败: $e', e, s);
+      showToast(localizations.channelsUpdateFailed(e.toString()));
+    } finally {
+      if (mounted) {
+        setState(() => _importingSample = false);
+      }
+    }
   }
 
   void _showPresetSources(BuildContext context) {
@@ -326,6 +397,7 @@ class _HomeScreenState extends State<HomeScreen> {
         appBar: AppBar(
           leading: XIconButton(
             icon: Icons.menu,
+            tooltipMessage: MaterialLocalizations.of(context).openAppDrawerTooltip,
             hoverBgOnly: true,
             onPressed: () {
               _scaffoldKey.currentState?.openDrawer();
@@ -466,6 +538,109 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const Divider(color: Colors.white24, height: 1),
+                if (isAppleMembershipBuild)
+                  ListTile(
+                    leading: Icon(Icons.workspace_premium_outlined, color: AppTokens.brand),
+                    title: const Text('XPlayer Pro', style: TextStyle(color: Colors.white)),
+                    onTap: () {
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const ProMembershipScreen()));
+                    },
+                  ),
+                ListTile(
+                  leading: const Icon(Icons.video_library_outlined, color: Colors.white),
+                  title: Text(localizations.proStudio, style: const TextStyle(color: Colors.white)),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const GuideStudioScreen()));
+                  },
+                ),
+                _drawerSectionHeader(localizations.drawerSecSync),
+                if (isAppleSyncPlatform)
+                  XBaseButton(
+                    child: animeContainer(
+                      ListTile(
+                        leading: const Icon(
+                          Icons.cloud_sync_outlined,
+                          color: Colors.white,
+                        ),
+                        title: Text(
+                          localizations.icloudSync,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const IcloudSyncScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                XBaseButton(
+                  child: animeContainer(
+                    ListTile(
+                      leading: const Icon(Icons.devices, color: Colors.white),
+                      title: Text(
+                        localizations.lanSync,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const LanSyncScreen()),
+                    );
+                  },
+                ),
+                XBaseButton(
+                  child: animeContainer(
+                    ListTile(
+                      leading: const Icon(
+                        Icons.wifi_tethering,
+                        color: Colors.white,
+                      ),
+                      title: Text(
+                        localizations.lanSyncOpen,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const LanSyncOpenScreen(),
+                      ),
+                    );
+                  },
+                ),
+                Consumer<GlobalProvider>(
+                  builder: (context, g, _) {
+                    if (g.isTV) return const SizedBox.shrink();
+                    return XBaseButton(
+                      child: animeContainer(
+                        ListTile(
+                          leading: const Icon(
+                            Icons.phonelink,
+                            color: Colors.white,
+                          ),
+                          title: Text(
+                            localizations.remoteInput,
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        Navigator.pushNamed(context, '/remote');
+                      },
+                    );
+                  },
+                ),
                 _drawerSectionHeader('源与节目单'),
                 Consumer<MediaProvider>(
                   builder: (BuildContext context2, mediaProvider, _) {
@@ -622,7 +797,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     }
                   },
                 ),
-                if (!kStoreBuild)
+                if (!widget.storeBuild)
                 XBaseButton(
                   onPressed: () {
                     Navigator.of(context).pop();
@@ -702,18 +877,24 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   ),
-                // 返回首页小窗续播开关(全平台)
+                // 返回首页小窗续播开关(全平台免费)
                 ValueListenableBuilder<bool>(
                   valueListenable: miniPlayerOnExit,
                   builder: (_, on, __) => ListTile(
-                    leading: const Icon(Icons.picture_in_picture_alt,
-                        color: Colors.white),
-                    title: Text(localizations.miniPlayerOnExit,
-                        style: const TextStyle(color: Colors.white)),
+                    leading: const Icon(
+                      Icons.picture_in_picture_alt,
+                      color: Colors.white,
+                    ),
+                    title: Text(
+                      localizations.miniPlayerOnExit,
+                      style: const TextStyle(color: Colors.white),
+                    ),
                     subtitle: Text(
                       localizations.miniPlayerOnExitHint,
-                      style:
-                          const TextStyle(color: Colors.white54, fontSize: 11),
+                      style: const TextStyle(
+                        color: Colors.white54,
+                        fontSize: 11,
+                      ),
                     ),
                     trailing: Switch(
                       value: on,
@@ -854,43 +1035,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                   },
                 ),
-                // 局域网同步:接收端(发现并拉取对端配置)
-                XBaseButton(
-                  child: animeContainer(
-                    ListTile(
-                      leading: const Icon(Icons.devices, color: Colors.white),
-                      title: Text(AppLocalizations.of(context)!.lanSync,
-                          style: const TextStyle(color: Colors.white)),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const LanSyncScreen()),
-                    );
-                  },
-                ),
-                // 局域网同步:源端(开放本机供拉取)
-                XBaseButton(
-                  child: animeContainer(
-                    ListTile(
-                      leading: const Icon(Icons.wifi_tethering,
-                          color: Colors.white),
-                      title: Text(AppLocalizations.of(context)!.lanSyncOpen,
-                          style: const TextStyle(color: Colors.white)),
-                    ),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                          builder: (_) => const LanSyncOpenScreen()),
-                    );
-                  },
-                ),
                 // 应用商店包(App Store / Mac App Store / Play)不允许应用自更新,
                 // 隐藏「检查更新」入口(Guideline 2.4.5)。侧载包(GitHub)保留。
-                if (!kStoreBuild)
+                if (!widget.storeBuild)
                   XBaseButton(
                     child: animeContainer(
                       ListTile(
@@ -926,25 +1073,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
-                Consumer<GlobalProvider>(builder: (context, g, _) {
-                  if (g.isTV) return const SizedBox.shrink();
-                  return XBaseButton(
-                    child: animeContainer(
-                      ListTile(
-                        leading:
-                            const Icon(Icons.phonelink, color: Colors.white),
-                        title: Text(
-                          AppLocalizations.of(context)!.remoteInput,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    ),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      Navigator.pushNamed(context, '/remote');
-                    },
-                  );
-                }),
                 _drawerSectionHeader('关于'),
                 XBaseButton(
                   child: animeContainer(
@@ -1024,45 +1152,21 @@ class _HomeScreenState extends State<HomeScreen> {
             Consumer<MediaProvider>(
               builder: (context, mediaProvider, _) {
                 if (mediaProvider.playlists.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        XBaseButton(
-                          onPressed: () => _showAddDialog(context),
-                          child: (isFocused) => Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.add,
-                                size: 48.0,
-                                color: Colors.white,
-                              ),
-                              const SizedBox(height: 8.0),
-                              Text(
-                                localizations.addPlaylist,
-                                style: const TextStyle(
-                                  fontSize: 16.0,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
+                  return HomeEmptyState(
+                    storeBuild: widget.storeBuild,
+                    showCloudSync: isAppleSyncPlatform,
+                    importingSample: _importingSample,
+                    onAddPlaylist: () => _showAddDialog(context),
+                    onPasteM3uUrl: () => _pasteM3uFromClipboard(context),
+                    onLoadSamplePlaylist: () => _loadSamplePlaylist(context),
+                    onRecommendedSources: () => _showPresetSources(context),
+                    onOpenCloudSync: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const IcloudSyncScreen(),
                         ),
-                        if (!kStoreBuild) ...[
-                          const SizedBox(height: 16.0),
-                          SizedBox(
-                            width: 240,
-                            child: XTextButton(
-                              text: localizations.recommendedSources,
-                              size: XTextButtonSize.large,
-                              type: XTextButtonType.primary,
-                              onPressed: () => _showPresetSources(context),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
+                      );
+                    },
                   );
                 } else if (mediaProvider.channels.isEmpty) {
                   return Center(
@@ -1153,6 +1257,231 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 首页无播放列表时的首启空态引导：明确「纯净 M3U 播放器」预期、显式粘贴导入、
+/// 商店包一键体验示例测试源，以及非商店包推荐源与跨设备云端快照入口。
+class HomeEmptyState extends StatelessWidget {
+  const HomeEmptyState({
+    super.key,
+    required this.storeBuild,
+    required this.showCloudSync,
+    required this.importingSample,
+    required this.onAddPlaylist,
+    required this.onPasteM3uUrl,
+    required this.onLoadSamplePlaylist,
+    required this.onRecommendedSources,
+    required this.onOpenCloudSync,
+  });
+
+  final bool storeBuild;
+  final bool showCloudSync;
+  final bool importingSample;
+  final VoidCallback onAddPlaylist;
+  final VoidCallback onPasteM3uUrl;
+  final VoidCallback onLoadSamplePlaylist;
+  final VoidCallback onRecommendedSources;
+  final VoidCallback onOpenCloudSync;
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.42),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: Colors.white12),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      color: AppTokens.brand.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: AppTokens.brand.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.live_tv_rounded,
+                      color: AppTokens.brand,
+                      size: 28,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  localizations.emptyStateTitle,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: AppTokens.textPrimary,
+                    height: 1.25,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  localizations.emptyStateGuidance,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    height: 1.48,
+                    color: AppTokens.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                FilledButton.icon(
+                  onPressed: onAddPlaylist,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppTokens.brand,
+                    foregroundColor: const Color(0xFF002417),
+                    minimumSize: const Size.fromHeight(46),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(Icons.add_rounded, size: 20),
+                  label: Text(
+                    localizations.addPlaylist,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: onPasteM3uUrl,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: AppTokens.brand.withValues(alpha: 0.10),
+                    side: BorderSide(
+                      color: AppTokens.brand.withValues(alpha: 0.60),
+                    ),
+                    minimumSize: const Size.fromHeight(46),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(Icons.content_paste_go_rounded, size: 19),
+                  label: Text(
+                    localizations.pasteM3uUrl,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                if (storeBuild) ...[
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.06),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.white12),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: importingSample
+                              ? null
+                              : onLoadSamplePlaylist,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            disabledForegroundColor: Colors.white54,
+                            side: const BorderSide(color: Colors.white30),
+                            minimumSize: const Size.fromHeight(42),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          icon: importingSample
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(
+                                  Icons.play_circle_outline_rounded,
+                                  size: 19,
+                                ),
+                          label: Text(
+                            importingSample
+                                ? localizations.loading
+                                : localizations.loadSamplePlaylist,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          localizations.loadSamplePlaylistHint,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            height: 1.4,
+                            color: AppTokens.textTertiary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ] else ...[
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    width: double.infinity,
+                    child: XTextButton(
+                      text: localizations.recommendedSources,
+                      size: XTextButtonSize.large,
+                      type: XTextButtonType.primary,
+                      onPressed: onRecommendedSources,
+                    ),
+                  ),
+                ],
+                if (showCloudSync) ...[
+                  const SizedBox(height: 12),
+                  Center(
+                    child: TextButton.icon(
+                      onPressed: onOpenCloudSync,
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white70,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                      ),
+                      icon: const Icon(Icons.cloud_sync_outlined, size: 18),
+                      label: Text(localizations.icloudSync),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -4,7 +4,7 @@
 
 <p align="center">跨平台 IPTV / M3U 播放器 · Android（含平板/TV）· iOS（含 iPad）· macOS · Windows · Linux</p>
 
-<p align="center">开箱即用，内置 <a href="https://github.com/iptv-org/iptv">iptv-org</a> 公开直播源，支持<b>频道分组、搜索</b>、EPG 节目单、收藏，以及<b>手机遥控 TV 输入</b>。</p>
+<p align="center">导入任意 M3U/M3U8 播放列表（GitHub Releases 非商店版另含可选 <a href="https://github.com/iptv-org/iptv">iptv-org</a> 公开源），支持<b>频道分组、搜索</b>、EPG 节目单、收藏、<b>跨生态局域网同步</b>与<b>手机推送链接到 TV</b>。</p>
 
 <p align="center">
   <a href="https://github.com/TNT-Likely/xplayer/releases/latest"><img src="https://img.shields.io/github/v/release/TNT-Likely/xplayer?style=flat-square&color=brightgreen" alt="最新版本"></a>
@@ -20,7 +20,9 @@
 
 ## ✨ 特性
 
-- 📺 **开箱即用的直播源**：内置 [iptv-org](https://github.com/iptv-org/iptv) 公开订阅源，首启自动加载「中国」，也可一键添加 全部/港/台/新/美/英/日/韩 + 体育/新闻/电影 等推荐源；同时支持导入任意 M3U/M3U8（本地文件或网络 URL）。
+- 📺 **自带 M3U/M3U8 + 非商店版可选公开源**：支持导入任意 M3U/M3U8（本地文件或网络 URL）。**App Store 版为纯播放器，不内置任何频道，需自行导入播放列表**；GitHub Releases 非商店版（Android / Android TV / Windows / Linux 等）保留可选的 [iptv-org](https://github.com/iptv-org/iptv) 公开订阅源，首启自动加载「中国」，也可一键添加全部 / 港 / 台 / 新 / 美 / 英 / 日 / 韩及体育 / 新闻 / 电影等推荐源。
+- 🔁 **跨生态协作（iPhone / Mac ↔ Android TV / Windows / Linux）**：在 iPhone / Mac 上整理播放列表，同一 WiFi 下通过局域网将播放列表 / 代理 / 收藏 / 设置同步到 Android TV / Windows / Linux（同步前可逐项预览勾选）；或用手机「远程输入」把长串 M3U / EPG 链接直接推送到 TV，实时同步（含删除键），告别遥控器逐字打字。
+- ☁️ **Apple Pro 跨端增强（App Store 版可选）**：App Store 版提供可选的 XPlayer Pro 会员，支持 iCloud 多快照备份与选择性恢复、局域网跨端同步、手机推送链接到 TV、DLNA 投屏与节目关键词追踪（基础播放、列表管理、启动自动刷新与应用内小窗完全免费；GitHub Releases 社区版全部免费）。
 - 🖼️ **电视画质更清晰**：Android 内置原生播放引擎，视频直接走电视硬件视频平面（SurfaceView），吃到电视的 VPP / 超分，明显比普通纹理渲染更锐利；出问题可在设置一键切回。
 - 🔊 **解决「有画面没声音」**：内置 FFmpeg 音频软解,补齐 AC-3 / E-AC-3 / DTS / MP2 等很多设备硬件解不了的音频编码。
 - 🎞️ **播放兼容层**：本地 [xplayer_player package](packages/xplayer_player/README.md) 统一内核选择与请求头，使用完整 libmpv/FFmpeg 构建补充 TrueHD / MLP 等音频解码，处理 FLV、DASH、TS、无后缀直播接口及硬解失败后的软解回退。设备兼容以实际样本验证为准；Linux 运行需安装 `libmpv`（Ubuntu/Debian：`sudo apt install libmpv-dev mpv`）。
@@ -29,11 +31,9 @@
 - 🔎 **分组 + 搜索**：频道太多找不到好看的？顶部搜索框按名称即时过滤，分组标签一键筛选 News / Sports / Movies…（世界杯看球更快）。
 - 🗓️ **EPG 节目单**：支持 XMLTV 节目单。
 - ⭐ **收藏 + 🕘 最近播放**：首页直达常看频道与最近看过的（最近播放跨播放列表）。
-- 😴 **睡眠定时**：定时自动停止播放,适合躺着看。
-- 🔁 **局域网配置同步**：同一 WiFi 内,从另一台设备拉取播放列表 / 代理 / 收藏 / 设置,同步前可逐项预览勾选。
+- 😴 **睡眠定时**：定时自动停止播放，适合躺着看。
 - 📊 **播放信息面板**：分辨率/编码/码率/帧率/缓冲/丢帧/解码器等实时诊断信息。
 - 🖥️ **全平台**：Android（手机/平板）、Android TV、iOS / iPad、macOS、Windows、Linux，一套代码。
-- 📱 **手机遥控 TV 输入**：TV 端打字麻烦？手机自动发现同一局域网内的 TV，远程输入实时同步（含删除键）。
 - 🌐 **多语言**：中文 / English。
 
 ## 📸 预览
@@ -68,7 +68,11 @@
 <details>
 <summary><b>🚀 安装</b></summary>
 
-**iOS / iPad / macOS** 已上架 [App Store](https://apps.apple.com/app/id6783271337)（目前仅在中国大陆以外地区上架 —— 大陆区需 ICP 备案，备案名额已用完，可通过[捐赠](#-捐赠--donate)帮忙分担备案与服务器成本以支持大陆上架）。其余平台前往 [Releases](https://github.com/TNT-Likely/xplayer/releases) 下载：
+**iOS / iPad / macOS** 已上架 [App Store](https://apps.apple.com/app/id6783271337)（**中国大陆国区及全球 App Store 均可下载**）。App Store 版为纯播放器，不内置任何频道，需自行导入 M3U/M3U8 播放列表，并提供可选的 **XPlayer Pro** 跨端增强（iCloud 多快照备份与选择性恢复、局域网同步、手机推送链接到 TV、DLNA 投屏、节目关键词追踪）。
+
+**跨生态推荐用法**：日常在 iPhone / Mac（App Store 版）维护播放列表，配合 [Releases](https://github.com/TNT-Likely/xplayer/releases) 中的 Android TV / Windows / Linux 版本（保留可选 `iptv-org` 公开源），同一局域网内直接同步配置或用手机将 URL 推送到电视与桌面端。
+
+其余平台前往 [Releases](https://github.com/TNT-Likely/xplayer/releases) 下载：
 
 - **Android / Android TV / 平板**（已按 CPU 架构拆包，体积更小）：
   - `xplayer-<版本>-arm64-v8a.apk` —— 绝大多数手机 / 平板 / 电视盒子（**推荐**）
@@ -76,18 +80,18 @@
   - `xplayer-<版本>-x86_64.apk` —— 模拟器 / x86 设备
   - `xplayer-<版本>-universal.apk` —— 不确定架构时的通用兜底包
 - **Windows**：`xplayer-windows-x64.zip`
-- **macOS**：[App Store 下载](https://apps.apple.com/app/id6783271337)（推荐）；或 `xplayer-macos.dmg`（首次打开见常见问题）
+- **macOS**：[App Store 下载](https://apps.apple.com/app/id6783271337)（国区及全球均可下载，推荐）；或 `xplayer-macos.dmg`（首次打开见常见问题）
 - **Linux**：`xplayer-linux-x64.tar.gz`
-- **iOS / iPad**：[App Store 下载](https://apps.apple.com/app/id6783271337)（推荐）；或 [TestFlight 公测版](https://testflight.apple.com/join/BD5BMpqe)、Releases 里的未签名 ipa 自行签名
+- **iOS / iPad**：[App Store 下载](https://apps.apple.com/app/id6783271337)（国区及全球均可下载，推荐）；或 [TestFlight 公测版](https://testflight.apple.com/join/BD5BMpqe)、Releases 里的未签名 ipa 自行签名
 
 </details>
 
 <details>
 <summary><b>🕹️ 使用</b></summary>
 
-1. 打开 App，首启会自动加载内置的 iptv-org 中国直播源；
-2. 用顶部搜索框 / 分组标签快速定位频道，⭐ 收藏常看的；左侧菜单「推荐源」可添加更多预置源或导入自己的 M3U；**管理 / 编辑 / 删除源在「播放列表」页**；
-3. TV 端可在手机上打开「远程输入」，自动发现 TV 并远程打字。
+1. **添加源**：App Store 版为纯播放器，打开后在「播放列表」导入自己的 M3U/M3U8（网络 URL 或本地文件）；GitHub Releases 非商店版首启会自动加载可选的 iptv-org 中国直播源，也可在左侧菜单「推荐源」添加更多公开源；
+2. **找台与管理**：用顶部搜索框 / 分组标签快速定位频道，⭐ 收藏常看的；**管理 / 编辑 / 删除源在「播放列表」页**；
+3. **跨端同步与推送**：在 iPhone / Mac 整理好播放列表后，可通过「局域网同步」传给同一 WiFi 下的 Android TV / Windows / Linux，或在手机上打开「远程输入」将长链接实时推送到 TV。
 
 </details>
 
@@ -115,7 +119,7 @@ flutter build linux --release            # Linux
 
 ## ⚖️ 免责声明
 
-XPlayer 是一个**播放器**，本身不托管、不提供任何直播流。内置的推荐源来自开源项目 [iptv-org/iptv](https://github.com/iptv-org/iptv) 公开聚合的、可公开访问的流地址，App 在运行时从上游拉取（不打包静态副本）。请仅用于个人、合法用途；如发现侵权链接，请向上游 iptv-org 反馈移除。
+XPlayer 是一个**播放器**，本身不托管、不提供任何直播流。App Store 版本不含任何内置频道，仅播放用户自行导入的 M3U/M3U8 列表；GitHub Releases 非商店版提供的可选推荐源来自开源项目 [iptv-org/iptv](https://github.com/iptv-org/iptv) 公开聚合的、可公开访问的流地址，App 在运行时从上游拉取（不打包静态副本）。请仅用于个人、合法用途；如发现侵权链接，请向上游 iptv-org 反馈移除。
 
 <details>
 <summary>❓ 常见问题</summary>
@@ -138,4 +142,4 @@ XPlayer 是一个**播放器**，本身不托管、不提供任何直播流。�
 
 ## 📄 开源协议
 
-本项目基于 [MIT](LICENSE) 协议开源。内置直播源来自开源项目 [iptv-org/iptv](https://github.com/iptv-org/iptv)（The Unlicense）。
+本项目基于 [MIT](LICENSE) 协议开源。GitHub Releases 非商店版的可选公开源来自开源项目 [iptv-org/iptv](https://github.com/iptv-org/iptv)（The Unlicense）。

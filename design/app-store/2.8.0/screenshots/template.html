@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="{{tag}}">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<style>
+  {{fontFaces}}
+
+  * {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 428px;
+    height: 926px;
+    overflow: hidden;
+    background: #04100c;
+    color: #f7fcf8;
+  }
+
+  body.en {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  }
+
+  body.zh {
+    font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", -apple-system, sans-serif;
+  }
+
+  .canvas {
+    position: relative;
+    width: 428px;
+    height: 926px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Signature nocturne-emerald atmospheres per slide */
+  .theme-1 {
+    background:
+      radial-gradient(120% 58% at 50% -6%, rgba(46, 168, 114, 0.24) 0%, rgba(12, 46, 33, 0.08) 54%, transparent 100%),
+      radial-gradient(85% 48% at 88% 58%, rgba(28, 148, 99, 0.22) 0%, transparent 72%),
+      radial-gradient(75% 45% at 12% 84%, rgba(16, 110, 78, 0.16) 0%, transparent 70%),
+      linear-gradient(180deg, #061812 0%, #04110d 48%, #030b08 100%);
+  }
+
+  .theme-2 {
+    background:
+      radial-gradient(118% 55% at 50% -4%, rgba(34, 166, 134, 0.24) 0%, rgba(10, 44, 38, 0.09) 54%, transparent 100%),
+      radial-gradient(88% 50% at 14% 56%, rgba(20, 152, 128, 0.20) 0%, transparent 72%),
+      radial-gradient(80% 48% at 88% 82%, rgba(46, 168, 114, 0.18) 0%, transparent 72%),
+      linear-gradient(180deg, #051815 0%, #04120f 50%, #030b09 100%);
+  }
+
+  .theme-3 {
+    background:
+      radial-gradient(122% 58% at 50% -6%, rgba(52, 184, 126, 0.23) 0%, rgba(14, 48, 34, 0.08) 54%, transparent 100%),
+      radial-gradient(92% 52% at 50% 62%, rgba(26, 156, 104, 0.22) 0%, transparent 70%),
+      radial-gradient(70% 40% at 90% 88%, rgba(18, 124, 96, 0.15) 0%, transparent 70%),
+      linear-gradient(180deg, #061912 0%, #04120d 50%, #030a08 100%);
+  }
+
+  /* Subtle background wave ribbons & architectural arcs */
+  .bg-art {
+    position: absolute;
+    inset: 0;
+    width: 428px;
+    height: 926px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .device-aura {
+    position: absolute;
+    left: 50%;
+    top: 390px;
+    width: 390px;
+    height: 440px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, rgba(16, 185, 129, 0.07) 44%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Top marketing typography */
+  .header {
+    position: relative;
+    z-index: 3;
+    padding: 30px 24px 0;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.11);
+    border: 1px solid rgba(167, 243, 208, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a7f3d0;
+  }
+
+  body.zh .eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+  }
+
+  h1 {
+    margin: 12px 0 0;
+    font-weight: 700;
+    color: #f7fcf8;
+  }
+
+  body.en h1 {
+    font-size: 33px;
+    line-height: 1.13;
+    letter-spacing: -0.032em;
+  }
+
+  body.zh h1 {
+    font-size: 35px;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+  }
+
+  h1 .line {
+    display: block;
+  }
+
+  h1 .accent {
+    background: linear-gradient(135deg, #e4fef0 0%, #98f7c6 52%, #5eead4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sub {
+    margin: 9px auto 0;
+    color: rgba(214, 236, 226, 0.86);
+    max-width: 382px;
+    text-wrap: balance;
+  }
+
+  body.en .sub {
+    font-size: 13.8px;
+    line-height: 1.44;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+  }
+
+  body.zh .sub {
+    font-size: 14.5px;
+    line-height: 1.48;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+
+  /* Pill / platform badge area */
+  .pills-wrap {
+    position: relative;
+    z-index: 3;
+    margin-top: 12px;
+    padding: 0 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 58px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6.5px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5.5px 10.5px;
+    border-radius: 999px;
+    background: rgba(11, 32, 25, 0.78);
+    border: 1px solid rgba(167, 243, 208, 0.19);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    font-size: 11px;
+    font-weight: 560;
+    line-height: 1;
+    color: #dcf7e8;
+    white-space: nowrap;
+  }
+
+  .pill.highlight {
+    background: rgba(22, 74, 54, 0.65);
+    border-color: rgba(134, 239, 172, 0.36);
+    color: #ecfdf5;
+  }
+
+  .pill svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: #6ee7b7;
+  }
+
+  .pill-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #6ee7b7;
+    flex-shrink: 0;
+  }
+
+  /* Realistic Midnight Titanium iPhone Frame */
+  .phone-stage {
+    position: absolute;
+    left: 50%;
+    top: 298px;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: 284px;
+    height: 595px;
+  }
+
+  .phone-shadow {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: -14px;
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 74%);
+    z-index: 0;
+  }
+
+  .phone-frame {
+    position: relative;
+    z-index: 2;
+    width: 284px;
+    height: 595px;
+    padding: 9px;
+    border-radius: 45px;
+    background: linear-gradient(155deg, #4b685d 0%, #24352e 24%, #121c18 56%, #1f2f29 82%, #435e54 100%);
+    box-shadow:
+      0 26px 58px rgba(0, 0, 0, 0.72),
+      0 8px 20px rgba(0, 0, 0, 0.45),
+      0 0 0 0.75px rgba(190, 247, 215, 0.16),
+      inset 0 1px 1.5px rgba(236, 253, 245, 0.30),
+      inset 0 -1px 1.5px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Hardware side buttons */
+  .hw-btn {
+    position: absolute;
+    width: 2.5px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #4f6c61 0%, #21302a 55%, #3a5248 100%);
+    z-index: 1;
+  }
+
+  .hw-action { left: -2.5px; top: 108px; height: 22px; }
+  .hw-vol-up { left: -2.5px; top: 146px; height: 40px; }
+  .hw-vol-down { left: -2.5px; top: 196px; height: 40px; }
+  .hw-power { right: -2.5px; top: 162px; height: 56px; }
+
+  .phone-bezel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 2px;
+    border-radius: 37px;
+    background: #050706;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 35px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .phone-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Subtle glass inner edge sheen */
+  .phone-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* Sleek Dynamic Island positioned cleanly in status-bar center */
+  .dynamic-island {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 20px;
+    border-radius: 10px;
+    background: #000000;
+    box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.07);
+    z-index: 5;
+  }
+
+  .dynamic-island::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 35%, #2e4b52 0%, #0c171b 55%, #020506 100%);
+    box-shadow: inset 0 0 0 0.5px rgba(167, 243, 208, 0.16);
+  }
+
+  /* Copyright-free 16:9 demo stream overlay for Slide 1 player screen */
+  .player-video-slot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 36.85%;
+    height: 26.25%;
+    overflow: hidden;
+    background: #03100b;
+    z-index: 2;
+  }
+
+  .player-video-slot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform: scale(1.24);
+    filter: contrast(1.06) saturate(1.12);
+  }
+
+  .player-video-slot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, transparent 34%, transparent 72%, rgba(0, 0, 0, 0.34) 100%);
+    pointer-events: none;
+  }
+
+  .player-live-badge {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 4.5px;
+    padding: 3px 7.5px;
+    border-radius: 999px;
+    background: rgba(5, 16, 12, 0.72);
+    border: 0.75px solid rgba(167, 243, 208, 0.28);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-size: 7.4px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #ecfdf5;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .player-live-dot {
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 6px rgba(52, 211, 153, 0.95);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body class="{{lang}}">
+  <main class="canvas {{theme}}">
+    <!-- Subtle editorial nocturne-emerald wave & geometric framing -->
+    <svg class="bg-art" viewBox="0 0 428 926" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waveA" x1="0" y1="360" x2="428" y2="720" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#86EFAC" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#6EE7B7" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="waveB" x1="428" y1="260" x2="0" y2="660" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#BEF7D7" stop-opacity="0"/>
+          <stop offset="52%" stop-color="#34D399" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="ringFade" cx="50%" cy="50%" r="50%">
+          <stop offset="70%" stop-color="#A7F3D0" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="214" cy="596" r="265" stroke="rgba(167,243,208,0.06)" stroke-width="1"/>
+      <circle cx="214" cy="596" r="325" stroke="rgba(167,243,208,0.035)" stroke-width="1"/>
+      <path d="M-30 430 C 90 365, 220 495, 458 395" stroke="url(#waveA)" stroke-width="1.4"/>
+      <path d="M-30 462 C 115 405, 245 535, 458 438" stroke="url(#waveB)" stroke-width="1.1"/>
+      <path d="M-20 790 C 120 742, 285 836, 448 776" stroke="url(#waveA)" stroke-width="1.1"/>
+    </svg>
+
+    <div class="device-aura"></div>
+
+    <header class="header">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>{{eyebrow}}</span>
+      </div>
+      <h1>
+        <span class="line">{{headline1}}</span>
+        <span class="line accent">{{headline2}}</span>
+      </h1>
+      <p class="sub">{{subcopy}}</p>
+    </header>
+
+    <section class="pills-wrap">
+      {{pillsHtml}}
+    </section>
+
+    <section class="phone-stage">
+      <div class="phone-shadow"></div>
+      <div class="hw-btn hw-action"></div>
+      <div class="hw-btn hw-vol-up"></div>
+      <div class="hw-btn hw-vol-down"></div>
+      <div class="hw-btn hw-power"></div>
+      <div class="phone-frame">
+        <div class="phone-bezel">
+          <div class="phone-screen">
+            <img src="{{screenshot}}" alt="">
+            {{screenOverlayHtml}}
+            <div class="dynamic-island"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

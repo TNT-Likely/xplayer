@@ -717,4 +717,327 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get infoTier2Hint => '丢帧/卡顿/Audio Path/AV 同步等指标需后续(挂 ExoPlayer 分析器)';
+
+  @override
+  String get proStudio => '节目工作台';
+
+  @override
+  String get proStudioLead => '找频道，追喜欢的节目';
+
+  @override
+  String get proStudioDescription => '一次搜索所有播放列表。节目单更新时，自动找出你关注的节目。';
+
+  @override
+  String get proChannelFinder => '跨列表找频道';
+
+  @override
+  String get proChannelDetail => '按名称在已导入的列表中查找频道，点一下即可播放。';
+
+  @override
+  String get proProgrammeFinder => '搜索正在播和即将播出的节目';
+
+  @override
+  String get proProgrammeDetail => '输入节目名称，查看播出频道和时间。';
+
+  @override
+  String get proTracker => '关键词追踪节目';
+
+  @override
+  String get proTrackerDetail => '保存节目关键词，每次刷新节目单都能看到接下来有哪些场次。';
+
+  @override
+  String get proLifetime => '永久会员';
+
+  @override
+  String get proYearly => '年度会员';
+
+  @override
+  String get proMonthly => '月度会员';
+
+  @override
+  String get proOneTime => '一次买断';
+
+  @override
+  String get proAnnualRenew => '每年自动续费';
+
+  @override
+  String get proMonthlyRenew => '每月自动续费';
+
+  @override
+  String get proActive => '已开通';
+
+  @override
+  String get proMember => '我的会员';
+
+  @override
+  String get proPlans => '选择会员方案';
+
+  @override
+  String get proLifetimeBuy => '购买永久会员';
+
+  @override
+  String get proSubscribe => '订阅';
+
+  @override
+  String get proRestore => '恢复购买';
+
+  @override
+  String get proManage => '管理订阅';
+
+  @override
+  String get proTerms => '使用条款';
+
+  @override
+  String get proPrivacy => '隐私政策';
+
+  @override
+  String get proUnavailable => '暂时无法从 App Store 获取价格。';
+
+  @override
+  String get proStateError => '未能核对购买记录，请重试。';
+
+  @override
+  String get proRetry => '重试';
+
+  @override
+  String get proUnsupported => '会员功能需要 iOS 15、iPadOS 15、macOS 12 或更高版本。';
+
+  @override
+  String get proRestoreNone => '此 Apple 账户没有可恢复的有效会员。';
+
+  @override
+  String get proRestored => '已恢复会员权益。';
+
+  @override
+  String get proPending => '购买请求正在等待批准。';
+
+  @override
+  String get proPurchased => 'Pro 会员已开通。';
+
+  @override
+  String get proStoreError => 'App Store 暂时无法完成此操作，请重试。';
+
+  @override
+  String get proCancelNotice => '买断后，苹果仍会续订你现有的订阅。请在 Apple 账户中取消续订，避免再次扣费。';
+
+  @override
+  String get proContinue => '继续';
+
+  @override
+  String get proBack => '返回';
+
+  @override
+  String get proSubscriptionNote =>
+      '确认购买后由 Apple 账户扣款。月度和年度会员会自动续费，可在 Apple 账户中取消。永久会员仅扣款一次。三种方案权益相同。';
+
+  @override
+  String get proOpenStudio => '打开节目工作台';
+
+  @override
+  String get proChannelsTab => '频道';
+
+  @override
+  String get proShowsTab => '节目';
+
+  @override
+  String get proFollowingTab => '追踪';
+
+  @override
+  String get proChannelQuery => '搜索频道名称';
+
+  @override
+  String get proShowQuery => '搜索节目名称';
+
+  @override
+  String get proFollow => '追踪此关键词';
+
+  @override
+  String get proUnfollow => '移除关键词';
+
+  @override
+  String get proEmptyLibrary => '先导入一个含频道的播放列表，即可使用节目工作台。';
+
+  @override
+  String get proNoGuide => '还没有后续节目。可刷新节目单，或添加带有 XMLTV 节目单的播放列表。';
+
+  @override
+  String get proNoMatches => '没有匹配结果，试试其他关键词。';
+
+  @override
+  String get proNoFollowing => '在「节目」中搜索名称并追踪关键词，这里会显示匹配的播出场次。';
+
+  @override
+  String get proFollowEmpty => '最新节目单中暂时没有匹配这些关键词的场次。';
+
+  @override
+  String get proPartial => '部分播放列表未能载入，可刷新重试。';
+
+  @override
+  String get proRefresh => '刷新节目单和频道列表';
+
+  @override
+  String get proNow => '正在直播';
+
+  @override
+  String get proBrowsePlans => '查看会员方案';
+
+  @override
+  String get proWatchTitle => '追踪的关键词';
+
+  @override
+  String get proOpenChannel => '播放频道';
+
+  @override
+  String get proLocalError => '未能在本机保存更改。';
+
+  @override
+  String get proLead => '跨端同步、大屏投屏与节目追踪';
+
+  @override
+  String get proDescription =>
+      '基础播放、节目单、小窗续播与启动自动更新全部免费。Pro 解锁多设备协同工作流：跨设备配置快照与勾选恢复、局域网同步电视/电脑、手机推链、DLNA 投屏与节目关键词追踪。';
+
+  @override
+  String get proBenefitSnapshotTitle => '跨设备配置快照与选择性恢复';
+
+  @override
+  String get proBenefitSnapshotDetail =>
+      '将在线列表、收藏、设置与追踪词打包为配置快照，在 iPhone、iPad、Mac 间自动合并，并支持逐项预览与勾选恢复。';
+
+  @override
+  String get proBenefitLanTitle => '局域网跨端同步（Android 电视 / 电脑）';
+
+  @override
+  String get proBenefitLanDetail =>
+      '同一 Wi-Fi 下与 Android 电视、Windows/Mac 等设备预览并同步播放列表、收藏与代理配置，免去重复配置。';
+
+  @override
+  String get proBenefitRemoteTitle => '手机传送长链接到电视';
+
+  @override
+  String get proBenefitRemoteDetail =>
+      '在手机粘贴长串 M3U 或节目单地址直接发送到电视端 XPlayer，告别遥控器逐字输入。';
+
+  @override
+  String get proBenefitCastTitle => 'DLNA 一键投屏电视';
+
+  @override
+  String get proBenefitCastDetail => '发现局域网内兼容的电视与机顶盒，一键将直播频道投到大屏观看。';
+
+  @override
+  String get proBenefitTrackerTitle => '节目关键词追踪';
+
+  @override
+  String get proBenefitTrackerDetail => '在节目工作台保存节目关键词，每次刷新节目单自动汇总全列表的后续播出场次。';
+
+  @override
+  String get proLegacyNotice =>
+      '感谢早期支持：你已保留局域网配置同步、手机传送长链接与 DLNA 投屏权益；升级 Pro 可解锁跨设备配置快照勾选恢复与节目关键词追踪。';
+
+  @override
+  String get proUnlockAction => '解锁 Pro';
+
+  @override
+  String get drawerSecSync => '跨端与同步';
+
+  @override
+  String get icloudSync => '云端配置快照';
+
+  @override
+  String get icloudSyncSubtitle =>
+      '将在线播放列表、收藏频道、应用设置与节目追踪词打包为 XPlayer 配置快照，支持在你的 Apple 设备间自动合并与逐项勾选恢复（数据私密保存在你本人的 Apple 账户 iCloud 空间中）。';
+
+  @override
+  String get icloudCloudCardTitle => '最新云端快照';
+
+  @override
+  String get icloudNoSnapshot => '云端暂无配置快照';
+
+  @override
+  String get icloudNoAccount =>
+      '未检测到可用的 iCloud 账户。请先在系统「设置」中登录 Apple 账户并开启 iCloud，然后刷新。';
+
+  @override
+  String get icloudSimulatorBadge => '本地模拟器测试环境';
+
+  @override
+  String icloudSnapshotFrom(String device, String time) {
+    return '来自 $device · $time';
+  }
+
+  @override
+  String icloudSnapshotCounts(int playlists, int favorites, int followed) {
+    return '$playlists 个列表 · $favorites 个收藏 · $followed 个追踪词';
+  }
+
+  @override
+  String get icloudAutoSync => '自动快照与多端合并';
+
+  @override
+  String get icloudAutoSyncHint => '列表、收藏或追踪词变更后自动更新快照，并在其他 Apple 设备打开时自动合并';
+
+  @override
+  String get icloudLocalSection => '本机待打包配置';
+
+  @override
+  String icloudLocalFileSkipped(int count) {
+    return '已跳过 $count 个本机文件列表（file://），换机后需单独导入原文件。';
+  }
+
+  @override
+  String get icloudUploadNow => '立即保存配置快照';
+
+  @override
+  String get icloudRestoreAll => '一键合并恢复到此设备';
+
+  @override
+  String get icloudRestoreSelective => '预览并勾选恢复内容…';
+
+  @override
+  String get icloudClearBackup => '清除云端快照';
+
+  @override
+  String get icloudClearConfirm => '确定要清除云端保存的配置快照吗？本机已有列表和收藏不会受影响。';
+
+  @override
+  String get icloudUploadSuccess => '配置快照已保存。';
+
+  @override
+  String get icloudClearedSuccess => '已清除云端配置快照。';
+
+  @override
+  String get icloudPayloadTooLarge => '配置快照体积超出同步上限，请精简列表后重试。';
+
+  @override
+  String get icloudSyncError => '配置快照同步暂时不可用，请稍后重试。';
+
+  @override
+  String get syncSecFollowed => '节目追踪关键词';
+
+  @override
+  String get proTrackerGateHint =>
+      '跨列表搜索频道和节目免费使用；开通 XPlayer Pro 可保存关键词，每次刷新节目单时自动汇总后续播出场次。';
+
+  @override
+  String get emptyStateTitle => '导入 M3U 播放列表即可开始';
+
+  @override
+  String get emptyStateGuidance =>
+      'XPlayer 是一款纯净的 M3U 播放器，不内置电视直播频道。导入你自己的 M3U/M3U8 列表即可观看，并可轻松同步到 Android TV、Windows 与 Mac。';
+
+  @override
+  String get pasteM3uUrl => '粘贴 M3U 链接导入';
+
+  @override
+  String get pasteM3uClipboardEmpty =>
+      '剪贴板中未找到有效链接，请先复制 http/https 开头的 M3U/M3U8 链接';
+
+  @override
+  String get loadSamplePlaylist => '加载示例测试源';
+
+  @override
+  String get loadSamplePlaylistHint => '一键导入 2 个公开演示流与滚动节目单（EPG），快速体验播放与节目单。';
+
+  @override
+  String get emptySamplePlaylistName => 'XPlayer 示例';
 }

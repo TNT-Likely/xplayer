@@ -182,27 +182,39 @@ class AutoRefreshDialog extends StatelessWidget {
         builder: (context, mp, _) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _row(l.refreshChannels, mp.autoRefreshChannels,
-                mp.setAutoRefreshChannels),
+            _row(
+              label: l.refreshChannels,
+              value: mp.autoRefreshChannels,
+              onChanged: (v) => mp.setAutoRefreshChannels(v),
+            ),
             const SizedBox(height: AppDimens.s8),
-            _row(l.refreshProgrammes, mp.autoRefreshProgrammes,
-                mp.setAutoRefreshProgrammes),
+            _row(
+              label: l.refreshProgrammes,
+              value: mp.autoRefreshProgrammes,
+              onChanged: (v) => mp.setAutoRefreshProgrammes(v),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _row(String label, bool value, ValueChanged<bool> onChanged) {
+  Widget _row({
+    required String label,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
     return Row(
       children: [
         Expanded(
-          child: Text(label,
-              style: const TextStyle(color: AppTokens.textPrimary)),
+          child: Text(
+            label,
+            style: const TextStyle(color: AppTokens.textPrimary),
+          ),
         ),
         Switch(
           value: value,
-          activeColor: AppTokens.brand,
+          activeThumbColor: AppTokens.brand,
           onChanged: onChanged,
         ),
       ],

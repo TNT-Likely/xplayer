@@ -1447,6 +1447,618 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dropped frames / audio path / A-V sync need a later pass (ExoPlayer analytics)'**
   String get infoTier2Hint;
+
+  /// No description provided for @proStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide Studio'**
+  String get proStudio;
+
+  /// No description provided for @proStudioLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a channel. Follow a show.'**
+  String get proStudioLead;
+
+  /// No description provided for @proStudioDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Search all your playlists and keep an eye on the shows you follow as your own guide updates.'**
+  String get proStudioDescription;
+
+  /// No description provided for @proChannelFinder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search across playlists'**
+  String get proChannelFinder;
+
+  /// No description provided for @proChannelDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a channel by name and play it from its original playlist.'**
+  String get proChannelDetail;
+
+  /// No description provided for @proProgrammeFinder.
+  ///
+  /// In en, this message translates to:
+  /// **'Find live and upcoming shows'**
+  String get proProgrammeFinder;
+
+  /// No description provided for @proProgrammeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up a programme by title and see when and where it airs.'**
+  String get proProgrammeDetail;
+
+  /// No description provided for @proTracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow shows by keyword'**
+  String get proTracker;
+
+  /// No description provided for @proTrackerDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a title keyword. Its upcoming broadcasts appear together when your guide refreshes.'**
+  String get proTrackerDetail;
+
+  /// No description provided for @proLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get proLifetime;
+
+  /// No description provided for @proYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get proYearly;
+
+  /// No description provided for @proMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get proMonthly;
+
+  /// No description provided for @proOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once'**
+  String get proOneTime;
+
+  /// No description provided for @proAnnualRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every year'**
+  String get proAnnualRenew;
+
+  /// No description provided for @proMonthlyRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews every month'**
+  String get proMonthlyRenew;
+
+  /// No description provided for @proActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get proActive;
+
+  /// No description provided for @proMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership'**
+  String get proMember;
+
+  /// No description provided for @proPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your plan'**
+  String get proPlans;
+
+  /// No description provided for @proLifetimeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock lifetime access'**
+  String get proLifetimeBuy;
+
+  /// No description provided for @proSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get proSubscribe;
+
+  /// No description provided for @proRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get proRestore;
+
+  /// No description provided for @proManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get proManage;
+
+  /// No description provided for @proTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get proTerms;
+
+  /// No description provided for @proPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get proPrivacy;
+
+  /// No description provided for @proUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are currently unavailable.'**
+  String get proUnavailable;
+
+  /// No description provided for @proStateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check your purchases. Try again.'**
+  String get proStateError;
+
+  /// No description provided for @proRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get proRetry;
+
+  /// No description provided for @proUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership requires iOS 15, iPadOS 15 or macOS 12 or later.'**
+  String get proUnsupported;
+
+  /// No description provided for @proRestoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No active purchases were found for this Apple Account.'**
+  String get proRestoreNone;
+
+  /// No description provided for @proRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership has been restored.'**
+  String get proRestored;
+
+  /// No description provided for @proPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is awaiting approval.'**
+  String get proPending;
+
+  /// No description provided for @proPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Pro membership is ready.'**
+  String get proPurchased;
+
+  /// No description provided for @proStoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'The App Store could not complete this request. Please try again.'**
+  String get proStoreError;
+
+  /// No description provided for @proCancelNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying lifetime access does not cancel your current subscription. Manage it in your Apple Account to avoid another renewal.'**
+  String get proCancelNotice;
+
+  /// No description provided for @proContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get proContinue;
+
+  /// No description provided for @proBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get proBack;
+
+  /// No description provided for @proSubscriptionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple charges your account at confirmation. Subscriptions renew until cancelled in your Apple Account. Lifetime is a single purchase. All plans unlock the same tools.'**
+  String get proSubscriptionNote;
+
+  /// No description provided for @proOpenStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Guide Studio'**
+  String get proOpenStudio;
+
+  /// No description provided for @proChannelsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get proChannelsTab;
+
+  /// No description provided for @proShowsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows'**
+  String get proShowsTab;
+
+  /// No description provided for @proFollowingTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get proFollowingTab;
+
+  /// No description provided for @proChannelQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Search channel names'**
+  String get proChannelQuery;
+
+  /// No description provided for @proShowQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Search programme titles'**
+  String get proShowQuery;
+
+  /// No description provided for @proFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow this keyword'**
+  String get proFollow;
+
+  /// No description provided for @proUnfollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove keyword'**
+  String get proUnfollow;
+
+  /// No description provided for @proEmptyLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a playlist with channels to use Guide Studio.'**
+  String get proEmptyLibrary;
+
+  /// No description provided for @proNoGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming programme data. Refresh the guide or add a playlist with an XMLTV guide.'**
+  String get proNoGuide;
+
+  /// No description provided for @proNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches. Try another keyword.'**
+  String get proNoMatches;
+
+  /// No description provided for @proNoFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'In Shows, search for a title and follow its keyword to see the next broadcasts here.'**
+  String get proNoFollowing;
+
+  /// No description provided for @proFollowEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming broadcasts match your saved keywords yet.'**
+  String get proFollowEmpty;
+
+  /// No description provided for @proPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some playlists could not be loaded. Refresh to try again.'**
+  String get proPartial;
+
+  /// No description provided for @proRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh guide and playlists'**
+  String get proRefresh;
+
+  /// No description provided for @proNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Live now'**
+  String get proNow;
+
+  /// No description provided for @proBrowsePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'View membership options'**
+  String get proBrowsePlans;
+
+  /// No description provided for @proWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed keywords'**
+  String get proWatchTitle;
+
+  /// No description provided for @proOpenChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Play channel'**
+  String get proOpenChannel;
+
+  /// No description provided for @proLocalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your changes on this device.'**
+  String get proLocalError;
+
+  /// No description provided for @proLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-device sync, TV casting & show tracking.'**
+  String get proLead;
+
+  /// No description provided for @proDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Core playback, EPG, mini player, and launch auto-refresh are free. Pro unlocks XPlayer\'s cross-device workflow: cloud config snapshots with selective restore, LAN sync to TV/PC, remote URL push, DLNA casting, and keyword show tracking.'**
+  String get proDescription;
+
+  /// No description provided for @proBenefitSnapshotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Config Snapshots & Selective Restore'**
+  String get proBenefitSnapshotTitle;
+
+  /// No description provided for @proBenefitSnapshotDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Package playlists, favorites, settings, and tracked keywords into versioned snapshots across iPhone, iPad, and Mac, with automatic merging and item-by-item selective restore.'**
+  String get proBenefitSnapshotDetail;
+
+  /// No description provided for @proBenefitLanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LAN Config Sync to Android TV & PC'**
+  String get proBenefitLanTitle;
+
+  /// No description provided for @proBenefitLanDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview and apply playlists, favorites, and proxy settings over local Wi-Fi between Apple devices, Android TV, Windows, and Mac.'**
+  String get proBenefitLanDetail;
+
+  /// No description provided for @proBenefitRemoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone-to-TV Remote URL Push'**
+  String get proBenefitRemoteTitle;
+
+  /// No description provided for @proBenefitRemoteDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste long M3U or XMLTV URLs on your phone and push them straight to XPlayer on your TV—no remote-control typing.'**
+  String get proBenefitRemoteDetail;
+
+  /// No description provided for @proBenefitCastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DLNA Casting to TV'**
+  String get proBenefitCastTitle;
+
+  /// No description provided for @proBenefitCastDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover DLNA-compatible TVs and set-top boxes on your Wi-Fi and cast live channels to the big screen in one tap.'**
+  String get proBenefitCastDetail;
+
+  /// No description provided for @proBenefitTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme Keyword Tracking'**
+  String get proBenefitTrackerTitle;
+
+  /// No description provided for @proBenefitTrackerDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Save show keywords in Guide Studio and automatically collect upcoming broadcasts across all your playlists whenever your EPG updates.'**
+  String get proBenefitTrackerDetail;
+
+  /// No description provided for @proLegacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for being an early user: LAN config sync, phone-to-TV remote URL push, and DLNA casting remain unlocked for you. Upgrade to Pro for cloud config snapshots with selective restore and programme keyword tracking.'**
+  String get proLegacyNotice;
+
+  /// No description provided for @proUnlockAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Pro'**
+  String get proUnlockAction;
+
+  /// No description provided for @drawerSecSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync & Devices'**
+  String get drawerSecSync;
+
+  /// No description provided for @icloudSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Snapshots'**
+  String get icloudSync;
+
+  /// No description provided for @icloudSyncSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Package your online playlists, favorite channels, settings, and tracked keywords into XPlayer config snapshots with automatic multi-device merging and selective restore across your Apple devices (stored privately in your Apple Account\'s iCloud).'**
+  String get icloudSyncSubtitle;
+
+  /// No description provided for @icloudCloudCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Cloud Snapshot'**
+  String get icloudCloudCardTitle;
+
+  /// No description provided for @icloudNoSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'No config snapshot saved yet'**
+  String get icloudNoSnapshot;
+
+  /// No description provided for @icloudNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'iCloud storage is unavailable on this device. Sign in to your Apple Account in System Settings and enable iCloud, then refresh.'**
+  String get icloudNoAccount;
+
+  /// No description provided for @icloudSimulatorBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Simulator Environment'**
+  String get icloudSimulatorBadge;
+
+  /// No description provided for @icloudSnapshotFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {device} · {time}'**
+  String icloudSnapshotFrom(String device, String time);
+
+  /// No description provided for @icloudSnapshotCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{playlists} playlists · {favorites} favorites · {followed} keywords'**
+  String icloudSnapshotCounts(int playlists, int favorites, int followed);
+
+  /// No description provided for @icloudAutoSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Snapshot & Merge'**
+  String get icloudAutoSync;
+
+  /// No description provided for @icloudAutoSyncHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically save config snapshots on change and merge newer snapshots when opening on another Apple device'**
+  String get icloudAutoSyncHint;
+
+  /// No description provided for @icloudLocalSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready on This Device'**
+  String get icloudLocalSection;
+
+  /// No description provided for @icloudLocalFileSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} local file playlist(s) (file://) are skipped and must be imported directly on each device.'**
+  String icloudLocalFileSkipped(int count);
+
+  /// No description provided for @icloudUploadNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Snapshot Now'**
+  String get icloudUploadNow;
+
+  /// No description provided for @icloudRestoreAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge & Restore All'**
+  String get icloudRestoreAll;
+
+  /// No description provided for @icloudRestoreSelective.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview & Select Items…'**
+  String get icloudRestoreSelective;
+
+  /// No description provided for @icloudClearBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Cloud Snapshot'**
+  String get icloudClearBackup;
+
+  /// No description provided for @icloudClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the saved cloud config snapshot? Your local playlists and favorites on this device will not be removed.'**
+  String get icloudClearConfirm;
+
+  /// No description provided for @icloudUploadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Config snapshot saved.'**
+  String get icloudUploadSuccess;
+
+  /// No description provided for @icloudClearedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud snapshot deleted.'**
+  String get icloudClearedSuccess;
+
+  /// No description provided for @icloudPayloadTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Config snapshot exceeds the sync size limit. Trim unused playlists and try again.'**
+  String get icloudPayloadTooLarge;
+
+  /// No description provided for @icloudSyncError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete snapshot sync. Please try again.'**
+  String get icloudSyncError;
+
+  /// No description provided for @syncSecFollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracked Keywords'**
+  String get syncSecFollowed;
+
+  /// No description provided for @proTrackerGateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching channels and shows is free. Unlock XPlayer Pro to save keywords and track upcoming broadcasts automatically.'**
+  String get proTrackerGateHint;
+
+  /// No description provided for @emptyStateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import your M3U playlist to get started'**
+  String get emptyStateTitle;
+
+  /// No description provided for @emptyStateGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'XPlayer is a pure M3U player with no built-in TV channels. Import your own M3U/M3U8 playlist, and sync effortlessly with Android TV, Windows, and Mac.'**
+  String get emptyStateGuidance;
+
+  /// No description provided for @pasteM3uUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste M3U URL'**
+  String get pasteM3uUrl;
+
+  /// No description provided for @pasteM3uClipboardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No http/https link found in clipboard. Copy an M3U/M3U8 URL first.'**
+  String get pasteM3uClipboardEmpty;
+
+  /// No description provided for @loadSamplePlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Sample Playlist'**
+  String get loadSamplePlaylist;
+
+  /// No description provided for @loadSamplePlaylistHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Loads 2 open demo streams + rolling EPG in 1 tap so you can test playback and the TV guide right away.'**
+  String get loadSamplePlaylistHint;
+
+  /// No description provided for @emptySamplePlaylistName.
+  ///
+  /// In en, this message translates to:
+  /// **'XPlayer Demo'**
+  String get emptySamplePlaylistName;
 }
 
 class _AppLocalizationsDelegate

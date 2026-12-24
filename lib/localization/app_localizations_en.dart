@@ -731,4 +731,348 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get infoTier2Hint =>
       'Dropped frames / audio path / A-V sync need a later pass (ExoPlayer analytics)';
+
+  @override
+  String get proStudio => 'Guide Studio';
+
+  @override
+  String get proStudioLead => 'Find a channel. Follow a show.';
+
+  @override
+  String get proStudioDescription =>
+      'Search all your playlists and keep an eye on the shows you follow as your own guide updates.';
+
+  @override
+  String get proChannelFinder => 'Search across playlists';
+
+  @override
+  String get proChannelDetail =>
+      'Find a channel by name and play it from its original playlist.';
+
+  @override
+  String get proProgrammeFinder => 'Find live and upcoming shows';
+
+  @override
+  String get proProgrammeDetail =>
+      'Look up a programme by title and see when and where it airs.';
+
+  @override
+  String get proTracker => 'Follow shows by keyword';
+
+  @override
+  String get proTrackerDetail =>
+      'Save a title keyword. Its upcoming broadcasts appear together when your guide refreshes.';
+
+  @override
+  String get proLifetime => 'Lifetime';
+
+  @override
+  String get proYearly => 'Annual';
+
+  @override
+  String get proMonthly => 'Monthly';
+
+  @override
+  String get proOneTime => 'Pay once';
+
+  @override
+  String get proAnnualRenew => 'Renews every year';
+
+  @override
+  String get proMonthlyRenew => 'Renews every month';
+
+  @override
+  String get proActive => 'Active';
+
+  @override
+  String get proMember => 'Your membership';
+
+  @override
+  String get proPlans => 'Choose your plan';
+
+  @override
+  String get proLifetimeBuy => 'Unlock lifetime access';
+
+  @override
+  String get proSubscribe => 'Subscribe';
+
+  @override
+  String get proRestore => 'Restore purchases';
+
+  @override
+  String get proManage => 'Manage subscription';
+
+  @override
+  String get proTerms => 'Terms of Use';
+
+  @override
+  String get proPrivacy => 'Privacy Policy';
+
+  @override
+  String get proUnavailable => 'Prices are currently unavailable.';
+
+  @override
+  String get proStateError => 'Could not check your purchases. Try again.';
+
+  @override
+  String get proRetry => 'Try again';
+
+  @override
+  String get proUnsupported =>
+      'Membership requires iOS 15, iPadOS 15 or macOS 12 or later.';
+
+  @override
+  String get proRestoreNone =>
+      'No active purchases were found for this Apple Account.';
+
+  @override
+  String get proRestored => 'Your membership has been restored.';
+
+  @override
+  String get proPending => 'Your purchase is awaiting approval.';
+
+  @override
+  String get proPurchased => 'Your Pro membership is ready.';
+
+  @override
+  String get proStoreError =>
+      'The App Store could not complete this request. Please try again.';
+
+  @override
+  String get proCancelNotice =>
+      'Buying lifetime access does not cancel your current subscription. Manage it in your Apple Account to avoid another renewal.';
+
+  @override
+  String get proContinue => 'Continue';
+
+  @override
+  String get proBack => 'Back';
+
+  @override
+  String get proSubscriptionNote =>
+      'Apple charges your account at confirmation. Subscriptions renew until cancelled in your Apple Account. Lifetime is a single purchase. All plans unlock the same tools.';
+
+  @override
+  String get proOpenStudio => 'Open Guide Studio';
+
+  @override
+  String get proChannelsTab => 'Channels';
+
+  @override
+  String get proShowsTab => 'Shows';
+
+  @override
+  String get proFollowingTab => 'Following';
+
+  @override
+  String get proChannelQuery => 'Search channel names';
+
+  @override
+  String get proShowQuery => 'Search programme titles';
+
+  @override
+  String get proFollow => 'Follow this keyword';
+
+  @override
+  String get proUnfollow => 'Remove keyword';
+
+  @override
+  String get proEmptyLibrary =>
+      'Import a playlist with channels to use Guide Studio.';
+
+  @override
+  String get proNoGuide =>
+      'No upcoming programme data. Refresh the guide or add a playlist with an XMLTV guide.';
+
+  @override
+  String get proNoMatches => 'No matches. Try another keyword.';
+
+  @override
+  String get proNoFollowing =>
+      'In Shows, search for a title and follow its keyword to see the next broadcasts here.';
+
+  @override
+  String get proFollowEmpty =>
+      'No upcoming broadcasts match your saved keywords yet.';
+
+  @override
+  String get proPartial =>
+      'Some playlists could not be loaded. Refresh to try again.';
+
+  @override
+  String get proRefresh => 'Refresh guide and playlists';
+
+  @override
+  String get proNow => 'Live now';
+
+  @override
+  String get proBrowsePlans => 'View membership options';
+
+  @override
+  String get proWatchTitle => 'Followed keywords';
+
+  @override
+  String get proOpenChannel => 'Play channel';
+
+  @override
+  String get proLocalError => 'Could not save your changes on this device.';
+
+  @override
+  String get proLead => 'Cross-device sync, TV casting & show tracking.';
+
+  @override
+  String get proDescription =>
+      'Core playback, EPG, mini player, and launch auto-refresh are free. Pro unlocks XPlayer\'s cross-device workflow: cloud config snapshots with selective restore, LAN sync to TV/PC, remote URL push, DLNA casting, and keyword show tracking.';
+
+  @override
+  String get proBenefitSnapshotTitle =>
+      'Cloud Config Snapshots & Selective Restore';
+
+  @override
+  String get proBenefitSnapshotDetail =>
+      'Package playlists, favorites, settings, and tracked keywords into versioned snapshots across iPhone, iPad, and Mac, with automatic merging and item-by-item selective restore.';
+
+  @override
+  String get proBenefitLanTitle => 'LAN Config Sync to Android TV & PC';
+
+  @override
+  String get proBenefitLanDetail =>
+      'Preview and apply playlists, favorites, and proxy settings over local Wi-Fi between Apple devices, Android TV, Windows, and Mac.';
+
+  @override
+  String get proBenefitRemoteTitle => 'Phone-to-TV Remote URL Push';
+
+  @override
+  String get proBenefitRemoteDetail =>
+      'Paste long M3U or XMLTV URLs on your phone and push them straight to XPlayer on your TV—no remote-control typing.';
+
+  @override
+  String get proBenefitCastTitle => 'DLNA Casting to TV';
+
+  @override
+  String get proBenefitCastDetail =>
+      'Discover DLNA-compatible TVs and set-top boxes on your Wi-Fi and cast live channels to the big screen in one tap.';
+
+  @override
+  String get proBenefitTrackerTitle => 'Programme Keyword Tracking';
+
+  @override
+  String get proBenefitTrackerDetail =>
+      'Save show keywords in Guide Studio and automatically collect upcoming broadcasts across all your playlists whenever your EPG updates.';
+
+  @override
+  String get proLegacyNotice =>
+      'Thanks for being an early user: LAN config sync, phone-to-TV remote URL push, and DLNA casting remain unlocked for you. Upgrade to Pro for cloud config snapshots with selective restore and programme keyword tracking.';
+
+  @override
+  String get proUnlockAction => 'Unlock Pro';
+
+  @override
+  String get drawerSecSync => 'Sync & Devices';
+
+  @override
+  String get icloudSync => 'Cloud Snapshots';
+
+  @override
+  String get icloudSyncSubtitle =>
+      'Package your online playlists, favorite channels, settings, and tracked keywords into XPlayer config snapshots with automatic multi-device merging and selective restore across your Apple devices (stored privately in your Apple Account\'s iCloud).';
+
+  @override
+  String get icloudCloudCardTitle => 'Latest Cloud Snapshot';
+
+  @override
+  String get icloudNoSnapshot => 'No config snapshot saved yet';
+
+  @override
+  String get icloudNoAccount =>
+      'iCloud storage is unavailable on this device. Sign in to your Apple Account in System Settings and enable iCloud, then refresh.';
+
+  @override
+  String get icloudSimulatorBadge => 'Local Simulator Environment';
+
+  @override
+  String icloudSnapshotFrom(String device, String time) {
+    return 'From $device · $time';
+  }
+
+  @override
+  String icloudSnapshotCounts(int playlists, int favorites, int followed) {
+    return '$playlists playlists · $favorites favorites · $followed keywords';
+  }
+
+  @override
+  String get icloudAutoSync => 'Auto Snapshot & Merge';
+
+  @override
+  String get icloudAutoSyncHint =>
+      'Automatically save config snapshots on change and merge newer snapshots when opening on another Apple device';
+
+  @override
+  String get icloudLocalSection => 'Ready on This Device';
+
+  @override
+  String icloudLocalFileSkipped(int count) {
+    return '$count local file playlist(s) (file://) are skipped and must be imported directly on each device.';
+  }
+
+  @override
+  String get icloudUploadNow => 'Save Snapshot Now';
+
+  @override
+  String get icloudRestoreAll => 'Merge & Restore All';
+
+  @override
+  String get icloudRestoreSelective => 'Preview & Select Items…';
+
+  @override
+  String get icloudClearBackup => 'Delete Cloud Snapshot';
+
+  @override
+  String get icloudClearConfirm =>
+      'Delete the saved cloud config snapshot? Your local playlists and favorites on this device will not be removed.';
+
+  @override
+  String get icloudUploadSuccess => 'Config snapshot saved.';
+
+  @override
+  String get icloudClearedSuccess => 'Cloud snapshot deleted.';
+
+  @override
+  String get icloudPayloadTooLarge =>
+      'Config snapshot exceeds the sync size limit. Trim unused playlists and try again.';
+
+  @override
+  String get icloudSyncError =>
+      'Could not complete snapshot sync. Please try again.';
+
+  @override
+  String get syncSecFollowed => 'Tracked Keywords';
+
+  @override
+  String get proTrackerGateHint =>
+      'Searching channels and shows is free. Unlock XPlayer Pro to save keywords and track upcoming broadcasts automatically.';
+
+  @override
+  String get emptyStateTitle => 'Import your M3U playlist to get started';
+
+  @override
+  String get emptyStateGuidance =>
+      'XPlayer is a pure M3U player with no built-in TV channels. Import your own M3U/M3U8 playlist, and sync effortlessly with Android TV, Windows, and Mac.';
+
+  @override
+  String get pasteM3uUrl => 'Paste M3U URL';
+
+  @override
+  String get pasteM3uClipboardEmpty =>
+      'No http/https link found in clipboard. Copy an M3U/M3U8 URL first.';
+
+  @override
+  String get loadSamplePlaylist => 'Load Sample Playlist';
+
+  @override
+  String get loadSamplePlaylistHint =>
+      'Loads 2 open demo streams + rolling EPG in 1 tap so you can test playback and the TV guide right away.';
+
+  @override
+  String get emptySamplePlaylistName => 'XPlayer Demo';
 }

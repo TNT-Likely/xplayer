@@ -1,0 +1,98 @@
+{
+  "identifier": "5CF39840-6C20-4E29-BA99-D52188215F8E",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "30.00",
+      "familyShareable": false,
+      "internalID": "4649252B",
+      "localizations": [
+        {
+          "description": "iCloud & Wi-Fi sync, mini player, auto-refresh, TV input, and casting.",
+          "displayName": "XPlayer Pro Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "iCloud 与局域网同步、小窗续播、启动自动更新、手机传链接与投屏。",
+          "displayName": "XPlayer Pro 永久会员",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.tntlikely.xplayer.pro.lifetime",
+      "referenceName": "XPlayer Pro Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "zh_Hans",
+    "_storefront": "CHN",
+    "_failTransactionsEnabled": false
+  },
+  "subscriptionGroups": [
+    {
+      "id": "7E54646B-15DA-42C0-AB8C-CE697145F8EC",
+      "localizations": [],
+      "name": "XPlayer Pro",
+      "subscriptions": [
+        {
+          "displayPrice": "6.00",
+          "familyShareable": false,
+          "internalID": "652DDA33",
+          "localizations": [
+            {
+              "description": "iCloud & Wi-Fi sync, phone-to-TV input, DLNA cast, and show tracking.",
+              "displayName": "XPlayer Pro Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "iCloud 与局域网跨端同步、手机传送长链接、DLNA 投屏与节目追踪。",
+              "displayName": "XPlayer Pro 月度会员",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.tntlikely.xplayer.pro.monthly",
+          "referenceName": "XPlayer Pro Monthly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "7E54646B-15DA-42C0-AB8C-CE697145F8EC",
+          "winbackOffers": []
+        },
+        {
+          "displayPrice": "22.00",
+          "familyShareable": false,
+          "internalID": "C2C22344",
+          "localizations": [
+            {
+              "description": "iCloud & Wi-Fi sync, phone-to-TV input, DLNA cast, and show tracking.",
+              "displayName": "XPlayer Pro Annual",
+              "locale": "en_US"
+            },
+            {
+              "description": "iCloud 与局域网跨端同步、手机传送长链接、DLNA 投屏与节目追踪。",
+              "displayName": "XPlayer Pro 年度会员",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.tntlikely.xplayer.pro.yearly",
+          "referenceName": "XPlayer Pro Annual",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1Y",
+          "subscriptionGroupID": "7E54646B-15DA-42C0-AB8C-CE697145F8EC",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

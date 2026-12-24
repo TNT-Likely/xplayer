@@ -4,12 +4,13 @@ import 'package:provider/provider.dart';
 import 'package:xplayer/presentation/screens/home.dart';
 import 'package:xplayer/providers/media_provider.dart';
 import 'package:xplayer/localization/app_localizations.dart';
+import 'package:xplayer_storekit/xplayer_storekit.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  _SplashScreenState createState() => _SplashScreenState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
@@ -24,8 +25,13 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _initializeAndNavigate() async {
     final mediaProvider = Provider.of<MediaProvider>(context, listen: false);
+    final pro = Provider.of<ProMembership>(context, listen: false);
 
-    // 初始化应用数据
+    if (!pro.ready) {
+      unawaited(pro.refresh());
+    }
+
+    // 初始化应用数据（启动时自动更新对所有用户免费开放）
     await mediaProvider.initializeApp();
 
     // 确保至少显示启动屏1秒
