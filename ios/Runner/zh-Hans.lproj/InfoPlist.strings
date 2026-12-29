@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "XPlayer 需要访问局域网，以播放本地直播源、同步播放设置，以及发现和连接电视。";
+"NSPhotoLibraryUsageDescription" = "允许 XPlayer 播放你从照片图库中选择的媒体。";

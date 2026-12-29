@@ -116,6 +116,13 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // Match the localizations in the iOS app bundle so the system permission
+  // prompts and Flutter screens use the same language.
+  static const _iosLocales = [
+    Locale('en'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final localeProvider = Provider.of<LocaleProvider>(context);
@@ -134,8 +141,14 @@ class MyApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: const [Locale('en'), Locale('zh')],
-        locale: localeProvider.locale,
+        supportedLocales: Platform.isIOS
+            ? _iosLocales
+            : AppLocalizations.supportedLocales,
+        locale: Platform.isIOS ? null : localeProvider.locale,
+        localeListResolutionCallback: Platform.isIOS
+            ? (_, supportedLocales) => WidgetsBinding.instance
+                .computePlatformResolvedLocale(supportedLocales.toList())
+            : null,
         navigatorObservers: [BotToastNavigatorObserver()],
         builder: (context, child) {
           // 初始化 BotToast + 注入全局小窗浮层

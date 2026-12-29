@@ -9,6 +9,7 @@ import 'package:xplayer/utils/url_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:permission_handler/permission_handler.dart' show openAppSettings;
 import 'package:xplayer/data/models/playlist_model.dart';
 // 导入 FavoritesRepository
 import 'package:xplayer/presentation/screens/playlist.dart';
@@ -1006,16 +1007,20 @@ class _HomeScreenState extends State<HomeScreen> {
                     ListTile(
                       leading: const Icon(Icons.language, color: Colors.white),
                       title: Text(
-                        localeProvider.locale.languageCode == 'zh'
+                        Localizations.localeOf(context).languageCode == 'zh'
                             ? '中文'
                             : 'English',
                         style: const TextStyle(color: Colors.white),
                       ),
                     ),
                   ),
-                  onPressed: () {
+                  onPressed: () async {
                     Navigator.of(context).pop();
-                    _showLanguageSwitcher(context, localeProvider);
+                    if (Platform.isIOS) {
+                      await openAppSettings();
+                    } else {
+                      _showLanguageSwitcher(context, localeProvider);
+                    }
                   },
                 ),
                 _drawerSectionHeader('诊断与系统'),

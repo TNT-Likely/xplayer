@@ -37,9 +37,9 @@
 		<string>_xplayersync._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>用于访问同一局域网的直播源、同步播放配置以及发现和连接 TV 设备。</string>
+	<string>XPlayer uses your local network to play streams from local sources, sync playback settings, and find and connect to TVs.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>用于从相册/文件中选择本地播放列表或媒体文件进行播放。Used to pick local playlist or media files to play.</string>
+	<string>Allows XPlayer to open media you choose from your photo library for playback.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
