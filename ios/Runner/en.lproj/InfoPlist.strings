@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "XPlayer uses your local network to play streams from local sources, sync playback settings, and find and connect to TVs.";
+"NSPhotoLibraryUsageDescription" = "Allows XPlayer to open media you choose from your photo library for playback.";
