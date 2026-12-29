@@ -17,7 +17,7 @@ env:
 jobs:
   ios:
     name: iOS (build signed IPA + unsigned)
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout
         uses: actions/checkout@v4
