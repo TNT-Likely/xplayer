@@ -17,7 +17,7 @@ env:
 jobs:
   ios:
     name: iOS (build signed IPA + unsigned)
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -134,21 +134,6 @@ jobs:
             echo "No iOS signing secrets — unsigned only"
             echo "IOS_SIGNING_ENABLED=false" >> $GITHUB_ENV
           fi
-
-      - name: Build iOS (no codesign, STORE build = 纯播放器无内置源)
-        run: flutter build ios --release --no-codesign --dart-define=STORE_BUILD=true
-
-      - name: Package unsigned IPA fallback
-        run: |
-          VERSION="${{ steps.meta.outputs.tag_name }}"
-          APP_PATH="build/ios/iphoneos/Runner.app"
-          if [ -d "$APP_PATH" ]; then
-            ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "xplayer-${VERSION}-iphoneos.app.zip"
-            mkdir -p Payload && cp -R "$APP_PATH" Payload/
-            /usr/bin/zip -qry "xplayer-${VERSION}-unsigned.ipa" Payload
-            rm -rf Payload
-          fi
-          ls -la xplayer-${VERSION}-* || true
 
       - name: Configure membership for the signed App Store archive
         if: env.IOS_SIGNING_ENABLED == 'true'
