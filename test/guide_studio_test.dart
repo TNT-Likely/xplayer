@@ -263,7 +263,9 @@ void main() {
 
       expect(find.text('XPlayer Pro'), findsOneWidget);
       expect(find.text('跨设备配置快照与选择性恢复'), findsOneWidget);
-      expect(find.text('局域网跨端同步（Android 电视 / 电脑）'), findsOneWidget);
+      expect(find.text('局域网多设备配置同步'), findsOneWidget);
+      expect(find.textContaining('Android'), findsNothing);
+      expect(find.textContaining('Windows'), findsNothing);
       expect(find.text('手机传送长链接到电视'), findsOneWidget);
       expect(find.text('DLNA 一键投屏电视'), findsOneWidget);
       expect(find.text('节目关键词追踪'), findsOneWidget);

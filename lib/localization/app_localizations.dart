@@ -1445,7 +1445,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoTier2Hint.
   ///
   /// In en, this message translates to:
-  /// **'Dropped frames / audio path / A-V sync need a later pass (ExoPlayer analytics)'**
+  /// **'Dropped frames, audio path, and A-V sync diagnostics are not yet available.'**
   String get infoTier2Hint;
 
   /// No description provided for @proStudio.
@@ -1799,7 +1799,7 @@ abstract class AppLocalizations {
   /// No description provided for @proDescription.
   ///
   /// In en, this message translates to:
-  /// **'Core playback, EPG, mini player, and launch auto-refresh are free. Pro unlocks XPlayer\'s cross-device workflow: cloud config snapshots with selective restore, LAN sync to TV/PC, remote URL push, DLNA casting, and keyword show tracking.'**
+  /// **'Core playback, EPG, mini player, and launch auto-refresh are free. Pro unlocks XPlayer\'s cross-device workflow: cloud config snapshots with selective restore, LAN config sync across devices, remote URL push, DLNA casting, and keyword show tracking.'**
   String get proDescription;
 
   /// No description provided for @proBenefitSnapshotTitle.
@@ -1817,13 +1817,13 @@ abstract class AppLocalizations {
   /// No description provided for @proBenefitLanTitle.
   ///
   /// In en, this message translates to:
-  /// **'LAN Config Sync to Android TV & PC'**
+  /// **'LAN Config Sync Across Devices'**
   String get proBenefitLanTitle;
 
   /// No description provided for @proBenefitLanDetail.
   ///
   /// In en, this message translates to:
-  /// **'Preview and apply playlists, favorites, and proxy settings over local Wi-Fi between Apple devices, Android TV, Windows, and Mac.'**
+  /// **'Preview and apply playlists, favorites, and proxy settings over local Wi-Fi across iPhone, iPad, Mac, and local smart TVs.'**
   String get proBenefitLanDetail;
 
   /// No description provided for @proBenefitRemoteTitle.
@@ -2027,7 +2027,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyStateGuidance.
   ///
   /// In en, this message translates to:
-  /// **'XPlayer is a pure M3U player with no built-in TV channels. Import your own M3U/M3U8 playlist, and sync effortlessly with Android TV, Windows, and Mac.'**
+  /// **'XPlayer is a pure M3U player with no built-in TV channels. Import your own M3U/M3U8 playlist, and sync effortlessly across iPhone, iPad, Mac, and local TVs.'**
   String get emptyStateGuidance;
 
   /// No description provided for @pasteM3uUrl.
