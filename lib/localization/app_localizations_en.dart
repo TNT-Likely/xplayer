@@ -730,7 +730,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get infoTier2Hint =>
-      'Dropped frames / audio path / A-V sync need a later pass (ExoPlayer analytics)';
+      'Dropped frames, audio path, and A-V sync diagnostics are not yet available.';
 
   @override
   String get proStudio => 'Guide Studio';
@@ -922,7 +922,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proDescription =>
-      'Core playback, EPG, mini player, and launch auto-refresh are free. Pro unlocks XPlayer\'s cross-device workflow: cloud config snapshots with selective restore, LAN sync to TV/PC, remote URL push, DLNA casting, and keyword show tracking.';
+      'Core playback, EPG, mini player, and launch auto-refresh are free. Pro unlocks XPlayer\'s cross-device workflow: cloud config snapshots with selective restore, LAN config sync across devices, remote URL push, DLNA casting, and keyword show tracking.';
 
   @override
   String get proBenefitSnapshotTitle =>
@@ -933,11 +933,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Package playlists, favorites, settings, and tracked keywords into versioned snapshots across iPhone, iPad, and Mac, with automatic merging and item-by-item selective restore.';
 
   @override
-  String get proBenefitLanTitle => 'LAN Config Sync to Android TV & PC';
+  String get proBenefitLanTitle => 'LAN Config Sync Across Devices';
 
   @override
   String get proBenefitLanDetail =>
-      'Preview and apply playlists, favorites, and proxy settings over local Wi-Fi between Apple devices, Android TV, Windows, and Mac.';
+      'Preview and apply playlists, favorites, and proxy settings over local Wi-Fi across iPhone, iPad, Mac, and local smart TVs.';
 
   @override
   String get proBenefitRemoteTitle => 'Phone-to-TV Remote URL Push';
@@ -1057,7 +1057,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyStateGuidance =>
-      'XPlayer is a pure M3U player with no built-in TV channels. Import your own M3U/M3U8 playlist, and sync effortlessly with Android TV, Windows, and Mac.';
+      'XPlayer is a pure M3U player with no built-in TV channels. Import your own M3U/M3U8 playlist, and sync effortlessly across iPhone, iPad, Mac, and local TVs.';
 
   @override
   String get pasteM3uUrl => 'Paste M3U URL';

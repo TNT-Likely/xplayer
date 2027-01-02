@@ -34,7 +34,7 @@ class _LogCenterScreenState extends State<LogCenterScreen> {
   void initState() {
     super.initState();
     _startServer();
-    _runDiagnostics();
+    if (Platform.isAndroid) _runDiagnostics();
   }
 
   @override
@@ -51,7 +51,7 @@ class _LogCenterScreenState extends State<LogCenterScreen> {
       if (codecs != null && codecs.trim().isNotEmpty) {
         LogStore.instance.i('codec', codecs.trim());
       }
-    } catch (_) {/* 非 Android 忽略 */}
+    } catch (_) {}
     try {
       final exo = await _diag.invokeMethod<String>('getAppLog');
       if (exo != null && exo.trim().isNotEmpty && !exo.contains('暂无')) {
@@ -158,14 +158,15 @@ class _LogCenterScreenState extends State<LogCenterScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.science_outlined, color: Colors.white),
-            tooltip: '运行诊断',
-            onPressed: () async {
-              await _runDiagnostics();
-              showToast('已运行诊断(解码器能力 / ExoPlayer)');
-            },
-          ),
+          if (Platform.isAndroid)
+            IconButton(
+              icon: const Icon(Icons.science_outlined, color: Colors.white),
+              tooltip: '运行诊断',
+              onPressed: () async {
+                await _runDiagnostics();
+                showToast('已运行解码器与播放日志诊断');
+              },
+            ),
           IconButton(
             icon: const Icon(Icons.copy, color: Colors.white),
             tooltip: '复制全部',

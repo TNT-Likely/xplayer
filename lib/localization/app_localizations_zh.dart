@@ -716,7 +716,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get infoAudioDecoder => '音频解码器';
 
   @override
-  String get infoTier2Hint => '丢帧/卡顿/Audio Path/AV 同步等指标需后续(挂 ExoPlayer 分析器)';
+  String get infoTier2Hint => '丢帧、音频链路与音画同步等进阶诊断指标暂不可用。';
 
   @override
   String get proStudio => '节目工作台';
@@ -895,7 +895,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proDescription =>
-      '基础播放、节目单、小窗续播与启动自动更新全部免费。Pro 解锁多设备协同工作流：跨设备配置快照与勾选恢复、局域网同步电视/电脑、手机推链、DLNA 投屏与节目关键词追踪。';
+      '基础播放、节目单、小窗续播与启动自动更新全部免费。Pro 解锁多设备协同工作流：跨设备配置快照与勾选恢复、局域网多设备同步、手机推链、DLNA 投屏与节目关键词追踪。';
 
   @override
   String get proBenefitSnapshotTitle => '跨设备配置快照与选择性恢复';
@@ -905,11 +905,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '将在线列表、收藏、设置与追踪词打包为配置快照，在 iPhone、iPad、Mac 间自动合并，并支持逐项预览与勾选恢复。';
 
   @override
-  String get proBenefitLanTitle => '局域网跨端同步（Android 电视 / 电脑）';
+  String get proBenefitLanTitle => '局域网多设备配置同步';
 
   @override
   String get proBenefitLanDetail =>
-      '同一 Wi-Fi 下与 Android 电视、Windows/Mac 等设备预览并同步播放列表、收藏与代理配置，免去重复配置。';
+      '同一 Wi-Fi 下在 iPhone、iPad、Mac 与局域网智能电视间预览并同步播放列表、收藏与代理配置，免去重复配置。';
 
   @override
   String get proBenefitRemoteTitle => '手机传送长链接到电视';
@@ -1023,7 +1023,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get emptyStateGuidance =>
-      'XPlayer 是一款纯净的 M3U 播放器，不内置电视直播频道。导入你自己的 M3U/M3U8 列表即可观看，并可轻松同步到 Android TV、Windows 与 Mac。';
+      'XPlayer 是一款纯净的 M3U 播放器，不内置电视直播频道。导入你自己的 M3U/M3U8 列表即可观看，并可通过局域网同步到多台设备。';
 
   @override
   String get pasteM3uUrl => '粘贴 M3U 链接导入';
