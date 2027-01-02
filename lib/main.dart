@@ -49,7 +49,7 @@ Future<void> _probeCodecsAtStartup() async {
       LogStore.instance.d('codec', '启动·编解码支持检测:\n${s.trim()}');
     }
   } catch (e) {
-    LogStore.instance.d('codec', '编解码支持检测不可用(非 Android?):$e');
+    LogStore.instance.d('codec', '编解码支持检测不可用: $e');
   }
 }
 
@@ -80,7 +80,7 @@ void main() {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _winLog('first frame built');
-      _probeCodecsAtStartup();
+      if (Platform.isAndroid) _probeCodecsAtStartup();
     });
 
     _winLog('calling runApp');
